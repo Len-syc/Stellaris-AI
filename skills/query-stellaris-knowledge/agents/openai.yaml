@@ -1,0 +1,4 @@
+interface:
+  display_name: "Stellaris Knowledge Query"
+  short_description: "Query indexed Stellaris rules and game data"
+  default_prompt: "Use $query-stellaris-knowledge to answer a Stellaris mechanics or game-data question from the local knowledge index."

@@ -1,0 +1,16 @@
+Stellaris AI Bridge v0.2.0 includes third-party software under its original licenses:
+
+- Node.js 24.15.0 and its bundled components — Node.js contributors
+- Pi Web 0.7.16 — agegr contributors, MIT
+- Pi coding-agent, Pi AI and Pi TUI — earendil-works contributors
+- Next.js, React and the production npm dependency graph used by Pi Web
+- .NET 8 Windows Desktop Runtime — Microsoft
+- CommunityToolkit.Mvvm and Microsoft.Extensions.* — Microsoft
+- Microsoft WebView2 SDK — Microsoft
+- Microsoft.Data.Sqlite, SQLitePCLRaw and SQLite — their respective contributors
+
+The release contains `THIRD-PARTY-LICENSES\Node.js-LICENSE.txt`,
+`THIRD-PARTY-LICENSES\pi-web-LICENSE.txt`, a generated inventory of bundled
+production npm packages, and the license files available from those packages.
+All third-party components remain subject to their original copyright and
+license terms.

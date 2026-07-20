@@ -1,0 +1,36 @@
+date="2250.05.12"
+player={
+    country=7
+}
+country={
+    7={
+        saib_uid=7
+        variables={
+            saib_campaign_id="campaign-alpha"
+        }
+    }
+}
+planets={
+    101={
+        owner=7
+        name="矿业世界"
+        solar_system=9
+        planet_designation=planet_mining
+        buildings={ building_mining_network_1=1 }
+        districts={ district_mining=3 }
+        output={ minerals=25 }
+        upkeep={ energy=2 }
+    }
+}
+galactic_community={
+    agenda={
+        1={
+            name="resolution_galactic_market"
+            stage=voting
+            support="62%"
+            days_remaining=90
+            impact="market_fee"
+            position=support
+        }
+    }
+}

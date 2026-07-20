@@ -1,0 +1,60 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Color x:Key="OrbitalVoidColor">#FF070914</Color>
+    <Color x:Key="OrbitalPanelColor">#EE0D1322</Color>
+    <Color x:Key="OrbitalPanelRaisedColor">#FF152037</Color>
+    <Color x:Key="OrbitalPanelHoverColor">#FF172A45</Color>
+    <Color x:Key="OrbitalLineColor">#FF2B3A58</Color>
+    <Color x:Key="OrbitalLineStrongColor">#FF405A7D</Color>
+    <Color x:Key="OrbitalTextColor">#FFEDF3FF</Color>
+    <Color x:Key="OrbitalMutedTextColor">#FF94A3BC</Color>
+    <Color x:Key="OrbitalAccentColor">#FF84BAFF</Color>
+    <Color x:Key="OrbitalSuccessColor">#FF73E8BD</Color>
+    <Color x:Key="OrbitalWarningColor">#FFFFD16D</Color>
+    <Color x:Key="OrbitalDangerColor">#FFFF7D76</Color>
+
+    <SolidColorBrush x:Key="OrbitalVoidBrush" Color="{StaticResource OrbitalVoidColor}" />
+    <SolidColorBrush x:Key="OrbitalPanelBrush" Color="{StaticResource OrbitalPanelColor}" />
+    <SolidColorBrush x:Key="OrbitalPanelRaisedBrush" Color="{StaticResource OrbitalPanelRaisedColor}" />
+    <SolidColorBrush x:Key="OrbitalPanelHoverBrush" Color="{StaticResource OrbitalPanelHoverColor}" />
+    <SolidColorBrush x:Key="OrbitalTitleBarBrush" Color="#FF090D18" />
+    <SolidColorBrush x:Key="OrbitalControlBrush" Color="#FF111D30" />
+    <SolidColorBrush x:Key="OrbitalControlHoverBrush" Color="#FF193153" />
+    <SolidColorBrush x:Key="OrbitalControlSelectedBrush" Color="#FF24466E" />
+    <SolidColorBrush x:Key="OrbitalPopupBrush" Color="#FF0D1728" />
+    <SolidColorBrush x:Key="OrbitalScrollTrackBrush" Color="#FF09111E" />
+    <SolidColorBrush x:Key="OrbitalScrollThumbBrush" Color="#FF40536F" />
+    <SolidColorBrush x:Key="OrbitalScrollThumbHoverBrush" Color="#FF6385AE" />
+    <SolidColorBrush x:Key="OrbitalCloseHoverBrush" Color="#FF7A3340" />
+    <SolidColorBrush x:Key="OrbitalLineBrush" Color="{StaticResource OrbitalLineColor}" />
+    <SolidColorBrush x:Key="OrbitalLineStrongBrush" Color="{StaticResource OrbitalLineStrongColor}" />
+    <SolidColorBrush x:Key="OrbitalTextBrush" Color="{StaticResource OrbitalTextColor}" />
+    <SolidColorBrush x:Key="OrbitalMutedTextBrush" Color="{StaticResource OrbitalMutedTextColor}" />
+    <SolidColorBrush x:Key="OrbitalAccentBrush" Color="{StaticResource OrbitalAccentColor}" />
+    <SolidColorBrush x:Key="OrbitalSuccessBrush" Color="{StaticResource OrbitalSuccessColor}" />
+    <SolidColorBrush x:Key="OrbitalWarningBrush" Color="{StaticResource OrbitalWarningColor}" />
+    <SolidColorBrush x:Key="OrbitalDangerBrush" Color="{StaticResource OrbitalDangerColor}" />
+    <SolidColorBrush x:Key="OrbitalDangerSoftBrush" Color="#FF301B27" />
+    <SolidColorBrush x:Key="OrbitalWatchSoftBrush" Color="#FF332B1C" />
+    <SolidColorBrush x:Key="OrbitalResearchSoftBrush" Color="#FF211D3C" />
+    <SolidColorBrush x:Key="OrbitalModalScrimBrush" Color="#D9050711" />
+    <SolidColorBrush x:Key="OrbitalEnergyBrush" Color="#FFFFD21A" />
+    <SolidColorBrush x:Key="OrbitalMineralBrush" Color="#FFC7CBD1" />
+    <SolidColorBrush x:Key="OrbitalAlloyBrush" Color="#FFFF6F72" />
+    <SolidColorBrush x:Key="OrbitalGoodsBrush" Color="#FF4B9EFF" />
+    <SolidColorBrush x:Key="OrbitalGasBrush" Color="#FFBD8CFF" />
+    <SolidColorBrush x:Key="OrbitalMotesBrush" Color="#FFFF9E54" />
+    <SolidColorBrush x:Key="OrbitalStarPrimaryBrush" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="OrbitalStarSecondaryBrush" Color="#FFB9CEFF" />
+    <SolidColorBrush x:Key="OrbitalStarTertiaryBrush" Color="#FFE4EEFF" />
+    <RadialGradientBrush x:Key="OrbitalWorkspaceBrush" Center="0.5,0.08" GradientOrigin="0.5,0.08" RadiusX="0.9" RadiusY="0.9">
+        <GradientStop Color="#FF253968" Offset="0" />
+        <GradientStop Color="#FF0B1020" Offset="0.45" />
+        <GradientStop Color="{StaticResource OrbitalVoidColor}" Offset="1" />
+    </RadialGradientBrush>
+    <DrawingBrush x:Key="OrbitalStarfieldBrush" Viewport="0,0,170,170" ViewportUnits="Absolute" TileMode="Tile" Stretch="None" Opacity="0.38">
+        <DrawingBrush.Drawing><DrawingGroup><GeometryDrawing Brush="{StaticResource OrbitalStarPrimaryBrush}" Geometry="M 25,20 A 1,1 0 1 1 24.9,20 Z" /><GeometryDrawing Brush="{StaticResource OrbitalStarSecondaryBrush}" Geometry="M 90,120 A 1,1 0 1 1 89.9,120 Z" /><GeometryDrawing Brush="{StaticResource OrbitalStarTertiaryBrush}" Geometry="M 150,72 A 0.9,0.9 0 1 1 149.9,72 Z" /></DrawingGroup></DrawingBrush.Drawing>
+    </DrawingBrush>
+    <FontFamily x:Key="OrbitalFont">Microsoft YaHei UI, Segoe UI Variable, Segoe UI</FontFamily>
+    <FontFamily x:Key="OrbitalDataFont">Cascadia Mono, Consolas</FontFamily>
+</ResourceDictionary>

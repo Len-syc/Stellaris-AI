@@ -1,0 +1,12 @@
+# Local build and release artifacts
+artifacts/
+**/bin/
+**/obj/
+Release/
+test/
+# Pi Web dependency and build output
+pi-web-0.7.16/node_modules/
+pi-web-0.7.16/.next/
+pi-web-0.7.16/tsconfig.tsbuildinfo
+__pycache__/
+*.py[cod]

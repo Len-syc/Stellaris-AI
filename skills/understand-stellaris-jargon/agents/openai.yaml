@@ -1,0 +1,4 @@
+interface:
+  display_name: "Stellaris Player Jargon"
+  short_description: "Recognize Stellaris player slang and memes"
+  default_prompt: "Use $understand-stellaris-jargon to recognize Stellaris player slang and add restrained in-universe flavor."

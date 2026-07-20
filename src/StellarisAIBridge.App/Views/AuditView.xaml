@@ -1,0 +1,92 @@
+<UserControl x:Class="StellarisAIBridge.App.Views.AuditView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="14" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+
+        <Border Style="{StaticResource HeroSurface}" Padding="18,15">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="帝国情报审计" Style="{StaticResource EyebrowText}" />
+                    <TextBlock Text="帝国情报追踪" Style="{StaticResource PageTitleText}" Margin="0,5,0,0" />
+                    <TextBlock Text="本地保留每次情报调动的可审计记录，不包含已保存的凭据。" Style="{StaticResource MutedText}" Margin="0,5,0,0" />
+                </StackPanel>
+                <WrapPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right">
+                    <Button Content="刷新记录" Style="{StaticResource SecondaryButton}" Command="{Binding RefreshCommand}" />
+                    <Button Content="导出所选" Style="{StaticResource SecondaryButton}" Command="{Binding ExportCommand}" />
+                    <Button Content="清理审计" Style="{StaticResource DestructiveButton}" Command="{Binding RequestClearCommand}" Margin="0" />
+                </WrapPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="330" /><ColumnDefinition Width="14" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+
+            <Border Style="{StaticResource PanelSurface}" Padding="0">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="1" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <DockPanel Margin="15,13" LastChildFill="False">
+                        <StackPanel DockPanel.Dock="Left"><TextBlock Text="情报时间线" Style="{StaticResource EyebrowText}" /><TextBlock Text="情报时间线" Style="{StaticResource SectionTitleText}" Margin="0,4,0,0" /></StackPanel>
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding Traces.Count, StringFormat={}{0} 条}" FontFamily="{StaticResource DataFont}" FontSize="12" Foreground="#FFAEC9D8" VerticalAlignment="Center" />
+                    </DockPanel>
+                    <Border Grid.Row="1" Background="#2E516D86" />
+                    <WrapPanel Grid.Row="2" Margin="12,10,12,8">
+                        <Button Content="全部" Style="{StaticResource SecondaryButton}" Command="{Binding FilterTraceKindCommand}" CommandParameter="" Padding="8,3" MinHeight="26" FontSize="10" ToolTip="清除筛选并显示全部审计记录。" />
+                        <Button Content="顾问请求" Style="{StaticResource SecondaryButton}" Command="{Binding FilterTraceKindCommand}" CommandParameter="advisor_request" Padding="8,3" MinHeight="26" FontSize="10" ToolTip="仅显示顾问请求阶段的审计记录。" />
+                        <Button Content="快照读取" Style="{StaticResource SecondaryButton}" Command="{Binding FilterTraceKindCommand}" CommandParameter="advisor_snapshot" Padding="8,3" MinHeight="26" FontSize="10" ToolTip="仅显示帝国态势读取阶段的审计记录。" />
+                        <Button Content="模型响应" Style="{StaticResource SecondaryButton}" Command="{Binding FilterTraceKindCommand}" CommandParameter="model" Padding="8,3" MinHeight="26" FontSize="10" ToolTip="仅显示顾问推演阶段的审计记录。" />
+                    </WrapPanel>
+                    <ListBox Grid.Row="3" ItemsSource="{Binding Traces}" SelectedItem="{Binding SelectedTrace}" ScrollViewer.CanContentScroll="True" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" Margin="6,0,6,6">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource TimelineItem}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="22" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                        <Grid Grid.Column="0"><Border Width="1" Background="#2E516D86" HorizontalAlignment="Center" VerticalAlignment="Stretch" /><Ellipse Width="8" Height="8" Fill="{StaticResource SignalBrush}" VerticalAlignment="Top" Margin="0,4,0,0" /></Grid>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="{Binding Kind}" FontSize="12" FontWeight="SemiBold" />
+                                            <TextBlock Text="{Binding Summary}" Style="{StaticResource MutedText}" FontSize="11" TextTrimming="CharacterEllipsis" Margin="0,3,0,0" />
+                                            <TextBlock Text="{Binding WallTime}" Style="{StaticResource EyebrowText}" Margin="0,6,0,0" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource PanelSurface}" Padding="0">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="1" /><RowDefinition Height="Auto" /><RowDefinition Height="12" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <Grid Margin="18,14">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <StackPanel><TextBlock Text="情报链详情" Style="{StaticResource EyebrowText}" /><TextBlock Text="情报链详情" Style="{StaticResource SectionTitleText}" Margin="0,4,0,0" /></StackPanel>
+                        <TextBlock Grid.Column="1" Text="仅限本机" Style="{StaticResource EyebrowText}" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Grid.Row="1" Background="#2E516D86" />
+                    <Grid Grid.Row="2" Margin="18,12" DataContext="{Binding SelectedTrace}">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="1.1*" /><ColumnDefinition Width="1.7*" /><ColumnDefinition Width="1.1*" /></Grid.ColumnDefinitions>
+                        <StackPanel><TextBlock Text="事件类型" Style="{StaticResource FieldLabelText}" /><TextBlock Text="{Binding Kind}" FontFamily="{StaticResource DataFont}" FontSize="12" Margin="0,5,0,0" TextTrimming="CharacterEllipsis" /></StackPanel>
+                        <StackPanel Grid.Column="1"><TextBlock Text="概要" Style="{StaticResource FieldLabelText}" /><TextBlock Text="{Binding Summary}" FontSize="12" Margin="0,5,0,0" TextTrimming="CharacterEllipsis" /></StackPanel>
+                        <StackPanel Grid.Column="2"><TextBlock Text="记录时间" Style="{StaticResource FieldLabelText}" /><TextBlock Text="{Binding WallTime}" FontFamily="{StaticResource DataFont}" FontSize="12" Margin="0,5,0,0" TextTrimming="CharacterEllipsis" /></StackPanel>
+                    </Grid>
+                    <Grid Grid.Row="4" Margin="18,0,18,18">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="8" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                        <DockPanel><TextBlock Text="原始数据" Style="{StaticResource FieldLabelText}" /><TextBlock DockPanel.Dock="Right" Text="事件星图待接入关联实体数据" Style="{StaticResource MutedText}" FontSize="11" /></DockPanel>
+                        <TextBox Grid.Row="2" Text="{Binding SelectedJson}" IsReadOnly="True" Style="{StaticResource FieldBox}" FontFamily="{StaticResource DataFont}" FontSize="11" TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" />
+                    </Grid>
+
+                    <Border Grid.RowSpan="5" Background="#F30A1623" BorderBrush="#6BFF8A8A" BorderThickness="1" CornerRadius="7" Padding="24" Visibility="{Binding ClearConfirmationVisible, Converter={StaticResource BoolToVisibility}}" Panel.ZIndex="2">
+                        <StackPanel VerticalAlignment="Center" MaxWidth="390">
+                            <TextBlock Text="确认清理本地审计记录？" Style="{StaticResource SectionTitleText}" />
+                            <TextBlock Text="这会删除 Bridge 自己的审计表与本地审计文件，无法撤销。" Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,7,0,15" />
+                            <WrapPanel><Button Content="确认清理" Style="{StaticResource DestructiveButton}" Command="{Binding ConfirmClearCommand}" /><Button Content="保留记录" Style="{StaticResource SecondaryButton}" Command="{Binding CancelClearCommand}" /></WrapPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

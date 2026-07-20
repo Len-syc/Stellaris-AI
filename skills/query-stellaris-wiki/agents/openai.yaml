@@ -1,0 +1,4 @@
+interface:
+  display_name: "Query Stellaris Wiki"
+  short_description: "Search the indexed Stellaris Wiki with bounded citations"
+  default_prompt: "Use $query-stellaris-wiki to answer Stellaris encyclopedia questions with cited local Wiki excerpts."

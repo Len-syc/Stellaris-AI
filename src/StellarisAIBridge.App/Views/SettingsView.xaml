@@ -1,0 +1,56 @@
+<UserControl x:Class="StellarisAIBridge.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid Margin="0,0,0,18">
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="14" /><RowDefinition Height="Auto" /><RowDefinition Height="14" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                <Border Style="{StaticResource HeroSurface}" Padding="18,16">
+                    <StackPanel>
+                        <TextBlock Text="舰桥配置" Style="{StaticResource EyebrowText}" />
+                        <TextBlock Text="本机运行设置" Style="{StaticResource PageTitleText}" Margin="0,5,0,0" />
+                        <TextBlock Text="模型认证、模型选择、插件、Skills 与全局顾问提示词均在 AI 页面的 Pi 原生界面中管理。" Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Row="2" Style="{StaticResource PanelSurface}">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="190" /><ColumnDefinition Width="24" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="实时情报" Style="{StaticResource EyebrowText}" />
+                            <TextBlock Text="日志与快照" Style="{StaticResource SectionTitleText}" Margin="0,5,0,0" />
+                            <TextBlock Text="快照按存档独立保存在 D:\Stellari\&lt;存档名&gt;\snapshots。" Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,5,0,0" />
+                        </StackPanel>
+                        <Grid Grid.Column="2">
+                            <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="2*" /><ColumnDefinition Width="14" /><ColumnDefinition Width="*" /><ColumnDefinition Width="14" /><ColumnDefinition Width="*" /><ColumnDefinition Width="14" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                            <StackPanel><TextBlock Text="日志目录" Style="{StaticResource FieldLabelText}" /><TextBox Text="{Binding LogDirectory}" Style="{StaticResource FieldBox}" Margin="0,5,0,0" /></StackPanel>
+                            <StackPanel Grid.Column="2"><TextBlock Text="轮询间隔（秒）" Style="{StaticResource FieldLabelText}" /><TextBox Text="{Binding PollSeconds}" Style="{StaticResource FieldBox}" Margin="0,5,0,0" /></StackPanel>
+                            <StackPanel Grid.Column="4"><TextBlock Text="快照保留数（1–100）" Style="{StaticResource FieldLabelText}" /><TextBox Text="{Binding SnapshotRetentionCount}" Style="{StaticResource FieldBox}" Margin="0,5,0,0" /></StackPanel>
+                            <StackPanel Grid.Column="6"><TextBlock Text="AI 热键" Style="{StaticResource FieldLabelText}" /><TextBox Text="{Binding Hotkey}" Style="{StaticResource FieldBox}" Margin="0,5,0,0" /></StackPanel>
+                            <StackPanel Grid.Row="1" Grid.ColumnSpan="7" Margin="0,14,0,0" MaxWidth="220" HorizontalAlignment="Left"><TextBlock Text="存档索引保留数（1–20）" Style="{StaticResource FieldLabelText}" /><TextBox Text="{Binding SaveIndexRetentionCount}" Style="{StaticResource FieldBox}" Margin="0,5,0,0" ToolTip="每个战役保留的完整 SQLite 存档索引数量；保存设置后立即清理超额历史。" /></StackPanel>
+                        </Grid>
+                    </Grid>
+                </Border>
+                <Border Grid.Row="4" Style="{StaticResource PanelSurface}">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Left">
+                            <TextBlock Text="安全存档预览" Style="{StaticResource SectionTitleText}" />
+                            <TextBlock Text="{Binding SavePreviewStatus}" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <Button DockPanel.Dock="Right" Content="预览存档" Style="{StaticResource SecondaryButton}" Command="{Binding PreviewSaveCommand}" VerticalAlignment="Center" Margin="16,0,0,0" />
+                    </DockPanel>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+        <Border Grid.Row="1" Background="#F3091522" BorderBrush="#31516D86" BorderThickness="1,1,0,0" Padding="18,12">
+            <DockPanel LastChildFill="False">
+                <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center">
+                    <TextBlock Text="Pi 数据位于 %LOCALAPPDATA%\StellarisAIBridge\pi-agent" Style="{StaticResource EyebrowText}" />
+                    <TextBlock Text="{Binding Status}" Style="{StaticResource MutedText}" FontSize="11" Margin="0,3,0,0" />
+                </StackPanel>
+                <Button DockPanel.Dock="Right" Content="保存设置" Style="{StaticResource PrimaryButton}" Command="{Binding SaveCommand}" Margin="0" />
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

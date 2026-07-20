@@ -1,0 +1,331 @@
+<UserControl x:Class="StellarisAIBridge.App.Views.OverviewView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="TelemetryGrid" TargetType="DataGrid">
+            <Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="BorderThickness" Value="0" /><Setter Property="GridLinesVisibility" Value="Horizontal" />
+            <Setter Property="HorizontalGridLinesBrush" Value="#28516D86" /><Setter Property="VerticalGridLinesBrush" Value="Transparent" />
+            <Setter Property="HeadersVisibility" Value="Column" /><Setter Property="RowHeaderWidth" Value="0" /><Setter Property="CanUserAddRows" Value="False" />
+            <Setter Property="CanUserDeleteRows" Value="False" /><Setter Property="CanUserResizeRows" Value="False" /><Setter Property="AutoGenerateColumns" Value="False" />
+            <Setter Property="IsReadOnly" Value="True" /><Setter Property="SelectionMode" Value="Single" /><Setter Property="SelectionUnit" Value="FullRow" />
+            <Setter Property="MinHeight" Value="150" />
+        </Style>
+        <Style TargetType="DataGridColumnHeader"><Setter Property="Background" Value="#180B1726" /><Setter Property="Foreground" Value="{StaticResource MutedBrush}" /><Setter Property="BorderBrush" Value="#28516D86" /><Setter Property="BorderThickness" Value="0,0,0,1" /><Setter Property="Padding" Value="10,8" /><Setter Property="FontSize" Value="11" /><Setter Property="FontWeight" Value="SemiBold" /></Style>
+        <Style TargetType="DataGridCell"><Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" /><Setter Property="Padding" Value="10,7" /><Setter Property="FontSize" Value="12" /><Setter Property="Foreground" Value="{StaticResource TextBrush}" /></Style>
+        <Style TargetType="DataGridRow"><Setter Property="Background" Value="Transparent" /><Setter Property="MinHeight" Value="30" /><Setter Property="BorderThickness" Value="0" /><Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#25375E76" /></Trigger></Style.Triggers></Style>
+        <Style TargetType="TabItem">
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+            <Setter Property="Padding" Value="15,9" />
+            <Setter Property="Margin" Value="0,0,14,0" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="1.5" />
+            <Setter Property="Panel.ZIndex" Value="1" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocusVisual}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="Root" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Root" Property="Background" Value="#16213C50" /><Setter TargetName="Root" Property="BorderBrush" Value="#3E65E8FF" /><Setter Property="Foreground" Value="{StaticResource TextBrush}" /></Trigger>
+                            <Trigger Property="IsSelected" Value="True"><Setter TargetName="Root" Property="Background" Value="#FF122338" /><Setter TargetName="Root" Property="BorderBrush" Value="#FF65E8FF" /><Setter Property="Foreground" Value="{StaticResource AccentBrush}" /><Setter Property="Panel.ZIndex" Value="10" /></Trigger>
+                            <MultiTrigger><MultiTrigger.Conditions><Condition Property="IsSelected" Value="True" /><Condition Property="IsMouseCaptureWithin" Value="True" /></MultiTrigger.Conditions><Setter TargetName="Root" Property="Background" Value="#FF091522" /><Setter TargetName="Root" Property="BorderBrush" Value="#AA36C9E5" /></MultiTrigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.35" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="OverviewTabControl" TargetType="TabControl">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabControl">
+                        <Grid KeyboardNavigation.TabNavigation="Local" SnapsToDevicePixels="True">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <ScrollViewer Grid.Row="0"
+                                          HorizontalScrollBarVisibility="Auto"
+                                          VerticalScrollBarVisibility="Disabled"
+                                          CanContentScroll="False"
+                                          PanningMode="HorizontalOnly"
+                                          Focusable="False">
+                                <TabPanel x:Name="HeaderPanel"
+                                          IsItemsHost="True"
+                                          KeyboardNavigation.TabNavigation="Once"
+                                          Margin="4,4,4,8" />
+                            </ScrollViewer>
+                            <ContentPresenter x:Name="PART_SelectedContentHost"
+                                              Grid.Row="1"
+                                              ContentSource="SelectedContent"
+                                              Margin="0,2,0,0"
+                                              KeyboardNavigation.TabIndex="2"
+                                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="TrendStatValue" TargetType="TextBlock" BasedOn="{StaticResource MetricValue}"><Setter Property="FontSize" Value="24" /></Style>
+        <Style x:Key="TrendEmptyOverlay" TargetType="Border"><Setter Property="Visibility" Value="Visible" /><Style.Triggers><DataTrigger Binding="{Binding HasTrendData}" Value="True"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger></Style.Triggers></Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="0,0,0,4">
+            <Border Style="{StaticResource HeroSurface}" Padding="22">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="18" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel MaxWidth="680">
+                            <TextBlock Text="EMPIRE OPERATIONS" Style="{StaticResource EyebrowText}" Foreground="{StaticResource AccentBrush}" />
+                            <TextBlock Text="帝国运营控制台" Style="{StaticResource HeroTitleText}" Margin="0,7,0,0" />
+                            <TextBlock Text="先看异常、临界点和上次快照后的变化；每条事项均显示固定触发规则，不替你决定具体建造或外交行动。" Style="{StaticResource MutedText}" Margin="0,8,0,0" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Button Content="刷新实时快照" Style="{StaticResource PrimaryButton}" Command="{Binding RefreshCommand}" />
+                            <TextBlock Text="{Binding GameDate}" FontFamily="{StaticResource DataFont}" Style="{StaticResource EyebrowText}" HorizontalAlignment="Right" Margin="0,8,0,0" />
+                        </StackPanel>
+                    </Grid>
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="1.55*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Style="{StaticResource InstrumentSurface}" BorderBrush="#82FF6276">
+                            <StackPanel>
+                                <TextBlock Text="紧急" Style="{StaticResource FieldLabelText}" Foreground="#FFFF8C9B" />
+                                <TextBlock Text="{Binding CriticalIssueCount}" Style="{StaticResource InstrumentValue}" Foreground="#FFFF8C9B" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="2" Style="{StaticResource InstrumentSurface}" BorderBrush="#80F4C76A">
+                            <StackPanel>
+                                <TextBlock Text="关注" Style="{StaticResource FieldLabelText}" Foreground="#FFF4C76A" />
+                                <TextBlock Text="{Binding AttentionIssueCount}" Style="{StaticResource InstrumentValue}" Foreground="#FFF4C76A" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="4" Style="{StaticResource InstrumentSurface}" BorderBrush="#805FC5EE">
+                            <StackPanel>
+                                <TextBlock Text="观察" Style="{StaticResource FieldLabelText}" Foreground="#FF8ED9FF" />
+                                <TextBlock Text="{Binding WatchIssueCount}" Style="{StaticResource InstrumentValue}" Foreground="#FF8ED9FF" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="6" Style="{StaticResource InstrumentSurface}" BorderBrush="#38516D86">
+                            <StackPanel>
+                                <TextBlock Text="规则状态" Style="{StaticResource FieldLabelText}" />
+                                <TextBlock Text="{Binding OperationsStatus}" Foreground="{StaticResource TextBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,5,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource PanelSurface}" Padding="20" Visibility="Collapsed">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="16" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="RESOURCE TELEMETRY" Style="{StaticResource EyebrowText}" Foreground="{StaticResource AccentBrush}" />
+                            <DockPanel Margin="0,5,0,0"><TextBlock Text="资源脉冲" Style="{StaticResource SectionTitleText}" /><TextBlock DockPanel.Dock="Right" Text="{Binding TrendStatus}" Style="{StaticResource EyebrowText}" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Bottom" /></DockPanel>
+                            <TextBlock Text="选择一种资源，查看本局已归档快照中的库存变化。" Style="{StaticResource MutedText}" FontSize="12" Margin="0,5,0,0" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <ComboBox ItemsSource="{Binding TrendMetrics}" SelectedValue="{Binding SelectedTrendMetric}" DisplayMemberPath="Label" SelectedValuePath="Key" Width="168" MinHeight="34" />
+                            <Button Content="刷新遥测" Style="{StaticResource SecondaryButton}" Command="{Binding RefreshCommand}" Margin="8,0,0,0" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="1.7*" /><ColumnDefinition Width="16" /><ColumnDefinition Width="260" /></Grid.ColumnDefinitions>
+                        <Border Background="#8607111D" BorderBrush="#38556D86" BorderThickness="1" CornerRadius="7" Padding="14">
+                            <Grid>
+                                <Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                                <Grid Grid.Row="0" MinHeight="240">
+                                    <Viewbox Stretch="Fill" StretchDirection="Both">
+                                        <Canvas Width="1000" Height="240" ClipToBounds="True">
+                                            <Line X1="0" Y1="18" X2="1000" Y2="18" Stroke="#28516D86" StrokeThickness="1" />
+                                            <Line X1="0" Y1="73" X2="1000" Y2="73" Stroke="#1E516D86" StrokeThickness="1" />
+                                            <Line X1="0" Y1="128" X2="1000" Y2="128" Stroke="#1E516D86" StrokeThickness="1" />
+                                            <Line X1="0" Y1="183" X2="1000" Y2="183" Stroke="#1E516D86" StrokeThickness="1" />
+                                            <Line X1="0" Y1="239" X2="1000" Y2="239" Stroke="#28516D86" StrokeThickness="1" />
+                                            <Path Data="{Binding ResourceTrendAreaGeometry}" Fill="#1A65E8FF" />
+                                            <Path Data="{Binding ResourceTrendGeometry}" Stroke="#FF65E8FF" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                                        </Canvas>
+                                    </Viewbox>
+                                    <Border Style="{StaticResource TrendEmptyOverlay}" Background="#D6091522" BorderBrush="#34516D86" BorderThickness="1" CornerRadius="5" Padding="10,6" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <TextBlock Text="尚无可绘制的资源历史。进入游戏并等待完整遥测快照后，曲线会在这里出现。" Style="{StaticResource MutedText}" FontSize="12" />
+                                    </Border>
+                                </Grid>
+                                <Grid Grid.Row="1" Margin="0,10,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions><TextBlock Text="{Binding TrendStartLabel}" Style="{StaticResource EyebrowText}" /><TextBlock Grid.Column="1" Text="{Binding TrendEndLabel}" Style="{StaticResource EyebrowText}" HorizontalAlignment="Right" /></Grid>
+                            </Grid>
+                        </Border>
+
+                        <StackPanel Grid.Column="2">
+                            <Border Style="{StaticResource InstrumentSurface}" Padding="14"><StackPanel><TextBlock Text="SELECTED RESOURCE" Style="{StaticResource EyebrowText}" Foreground="{StaticResource AccentBrush}" /><TextBlock Text="{Binding SelectedTrendLabel}" Style="{StaticResource SectionTitleText}" Margin="0,4,0,0" /><TextBlock Text="库存" Style="{StaticResource FieldLabelText}" Margin="0,14,0,0" /><TextBlock Text="{Binding TrendCurrentValue}" Style="{StaticResource TrendStatValue}" Margin="0,3,0,0" /></StackPanel></Border>
+                            <Grid Margin="0,10,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="10" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions><Border Style="{StaticResource InstrumentSurface}" Padding="12"><StackPanel><TextBlock Text="区间变化" Style="{StaticResource FieldLabelText}" /><TextBlock Text="{Binding TrendDeltaValue}" FontFamily="{StaticResource DataFont}" FontSize="15" Foreground="{StaticResource SuccessBrush}" Margin="0,5,0,0" /></StackPanel></Border><Border Grid.Column="2" Style="{StaticResource InstrumentSurface}" Padding="12"><StackPanel><TextBlock Text="曲线范围" Style="{StaticResource FieldLabelText}" /><TextBlock Text="{Binding TrendRangeLabel}" FontFamily="{StaticResource DataFont}" FontSize="12" Foreground="{StaticResource TextBrush}" Margin="0,6,0,0" TextTrimming="CharacterEllipsis" /></StackPanel></Border></Grid>
+                            <Border Style="{StaticResource InstrumentSurface}" Padding="12" Margin="0,10,0,0"><StackPanel><TextBlock Text="LIVE LINK" Style="{StaticResource EyebrowText}" /><TextBlock Text="{Binding ConnectionStatus}" Foreground="{StaticResource SignalBrush}" FontSize="13" Margin="0,4,0,0" /><TextBlock Text="{Binding GameDate}" FontFamily="{StaticResource DataFont}" Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="0,6,0,0" /></StackPanel></Border>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource PanelSurface}" Margin="0,14,0,0" Padding="12">
+                <TabControl Style="{StaticResource OverviewTabControl}">
+                    <TabItem Header="运营">
+                        <Grid Margin="6,14,6,6">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="12" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="12" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Left">
+                                    <TextBlock Text="OPERATION QUEUE" Style="{StaticResource EyebrowText}" Foreground="{StaticResource AccentBrush}" />
+                                    <TextBlock Text="先处理什么？" Style="{StaticResource SectionTitleText}" Margin="0,3,0,0" />
+                                </StackPanel>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding OperationsStatus}" Style="{StaticResource MutedText}" FontSize="12" VerticalAlignment="Bottom" TextTrimming="CharacterEllipsis" MaxWidth="410" />
+                            </DockPanel>
+
+                            <Grid Grid.Row="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.45*" />
+                                    <ColumnDefinition Width="12" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource InstrumentSurface}" Padding="0">
+                                    <DataGrid Style="{StaticResource TelemetryGrid}" ItemsSource="{Binding OperationsIssues}" MinHeight="270">
+                                        <DataGrid.RowDetailsTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Detail}" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="10,4,10,12" />
+                                            </DataTemplate>
+                                        </DataGrid.RowDetailsTemplate>
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="状态" Binding="{Binding Severity}" Width="70" />
+                                            <DataGridTextColumn Header="领域" Binding="{Binding Domain}" Width="105" />
+                                            <DataGridTextColumn Header="事项" Binding="{Binding Title}" Width="*" />
+                                            <DataGridTextColumn Header="对象" Binding="{Binding Entity}" Width="1.1*" />
+                                            <DataGridTextColumn Header="时点" Binding="{Binding Timing}" Width="115" />
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </Border>
+                                <Grid Grid.Column="2">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="10" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+                                    <Border Style="{StaticResource InstrumentSurface}" Padding="0">
+                                        <DockPanel LastChildFill="True">
+                                            <TextBlock DockPanel.Dock="Top" Text="RESOURCE RUNWAY" Style="{StaticResource EyebrowText}" Foreground="#FFF4C76A" Margin="12,11,12,6" />
+                                            <DataGrid Style="{StaticResource TelemetryGrid}" ItemsSource="{Binding OperationsRunways}" MinHeight="120">
+                                                <DataGrid.Columns>
+                                                    <DataGridTextColumn Header="状态" Binding="{Binding Severity}" Width="65" />
+                                                    <DataGridTextColumn Header="资源" Binding="{Binding Resource}" Width="*" />
+                                                    <DataGridTextColumn Header="月变动" Binding="{Binding MonthlyChange, StringFormat={}{0:+0.0;-0.0;0.0}}" Width="90" />
+                                                    <DataGridTextColumn Header="续航" Binding="{Binding Timing}" Width="100" />
+                                                </DataGrid.Columns>
+                                            </DataGrid>
+                                        </DockPanel>
+                                    </Border>
+                                    <Border Grid.Row="2" Style="{StaticResource InstrumentSurface}" Padding="0">
+                                        <DockPanel LastChildFill="True">
+                                            <TextBlock DockPanel.Dock="Top" Text="THREAT WATCH" Style="{StaticResource EyebrowText}" Foreground="#FFFF8C9B" Margin="12,11,12,6" />
+                                            <DataGrid Style="{StaticResource TelemetryGrid}" ItemsSource="{Binding OperationsThreats}" MinHeight="120">
+                                                <DataGrid.RowDetailsTemplate>
+                                                    <DataTemplate><TextBlock Text="{Binding Detail}" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="10,4,10,12" /></DataTemplate>
+                                                </DataGrid.RowDetailsTemplate>
+                                                <DataGrid.Columns>
+                                                    <DataGridTextColumn Header="状态" Binding="{Binding Severity}" Width="65" />
+                                                    <DataGridTextColumn Header="帝国" Binding="{Binding Empire}" Width="*" />
+                                                    <DataGridTextColumn Header="关系" Binding="{Binding Status}" Width="75" />
+                                                    <DataGridTextColumn Header="军力" Binding="{Binding MilitaryPower}" Width="85" />
+                                                </DataGrid.Columns>
+                                            </DataGrid>
+                                        </DockPanel>
+                                    </Border>
+                                </Grid>
+                            </Grid>
+
+                            <Grid Grid.Row="4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.45*" />
+                                    <ColumnDefinition Width="12" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource InstrumentSurface}" Padding="0">
+                                    <DockPanel LastChildFill="True">
+                                        <TextBlock DockPanel.Dock="Top" Text="PLANET PRESSURE" Style="{StaticResource EyebrowText}" Foreground="{StaticResource AccentBrush}" Margin="12,11,12,6" />
+                                        <DataGrid Style="{StaticResource TelemetryGrid}" ItemsSource="{Binding OperationsPlanetRisks}" MinHeight="210">
+                                            <DataGrid.RowDetailsTemplate>
+                                                <DataTemplate><TextBlock Text="{Binding Pressure}" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="10,4,10,12" /></DataTemplate>
+                                            </DataGrid.RowDetailsTemplate>
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="状态" Binding="{Binding Severity}" Width="65" />
+                                                <DataGridTextColumn Header="殖民地" Binding="{Binding Name}" Width="*" />
+                                                <DataGridTextColumn Header="失业" Binding="{Binding Unemployment}" Width="65" />
+                                                <DataGridTextColumn Header="岗位" Binding="{Binding FreeJobs}" Width="65" />
+                                                <DataGridTextColumn Header="住房" Binding="{Binding FreeHousing}" Width="65" />
+                                                <DataGridTextColumn Header="稳定" Binding="{Binding Stability}" Width="65" />
+                                                <DataGridTextColumn Header="犯罪" Binding="{Binding Crime}" Width="65" />
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </DockPanel>
+                                </Border>
+                                <Border Grid.Column="2" Style="{StaticResource InstrumentSurface}" Padding="0">
+                                    <DockPanel LastChildFill="True">
+                                        <TextBlock DockPanel.Dock="Top" Text="SINCE LAST SNAPSHOT" Style="{StaticResource EyebrowText}" Foreground="#FF8ED9FF" Margin="12,11,12,6" />
+                                        <DataGrid Style="{StaticResource TelemetryGrid}" ItemsSource="{Binding OperationsChanges}" MinHeight="210">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="类别" Binding="{Binding Category}" Width="105" />
+                                                <DataGridTextColumn Header="变化" Binding="{Binding Title}" Width="*" />
+                                                <DataGridTextColumn Header="幅度" Binding="{Binding Detail}" Width="1.4*" />
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </DockPanel>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </TabItem>
+                    <TabItem Header="总览">
+                        <StackPanel Margin="6,14,6,6">
+                            <UniformGrid Columns="5"><Border Style="{StaticResource InstrumentSurface}" Margin="0,0,8,0"><StackPanel><TextBlock Text="国家" Style="{StaticResource FieldLabelText}"/><TextBlock Text="{Binding CountryCount}" Style="{StaticResource InstrumentValue}" Margin="0,5,0,0"/></StackPanel></Border><Border Style="{StaticResource InstrumentSurface}" Margin="0,0,8,0"><StackPanel><TextBlock Text="殖民地" Style="{StaticResource FieldLabelText}"/><TextBlock Text="{Binding PlanetCount}" Style="{StaticResource InstrumentValue}" Margin="0,5,0,0"/></StackPanel></Border><Border Style="{StaticResource InstrumentSurface}" Margin="0,0,8,0"><StackPanel><TextBlock Text="舰队" Style="{StaticResource FieldLabelText}"/><TextBlock Text="{Binding FleetCount}" Style="{StaticResource InstrumentValue}" Margin="0,5,0,0"/></StackPanel></Border><Border Style="{StaticResource InstrumentSurface}" Margin="0,0,8,0"><StackPanel><TextBlock Text="舰艇" Style="{StaticResource FieldLabelText}"/><TextBlock Text="{Binding ShipCount}" Style="{StaticResource InstrumentValue}" Margin="0,5,0,0"/></StackPanel></Border><Border Style="{StaticResource InstrumentSurface}"><StackPanel><TextBlock Text="舰队战力" Style="{StaticResource FieldLabelText}"/><TextBlock Text="{Binding FleetPower, StringFormat={}{0:N0}}" Style="{StaticResource InstrumentValue}" Margin="0,5,0,0"/></StackPanel></Border></UniformGrid>
+                            <Grid Margin="0,14,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="1.2*" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions><Border Style="{StaticResource InstrumentSurface}"><StackPanel><TextBlock Text="观测链路" Style="{StaticResource FieldLabelText}" /><TextBlock Text="{Binding ProtocolDetail}" Style="{StaticResource MutedText}" FontSize="12" TextWrapping="Wrap" Margin="0,6,0,0" /></StackPanel></Border><Border Grid.Column="2" Style="{StaticResource InstrumentSurface}"><StackPanel><TextBlock Text="当前帝国" Style="{StaticResource FieldLabelText}" /><TextBlock Text="{Binding EmpireName}" Style="{StaticResource SectionTitleText}" Margin="0,4,0,0" /><TextBlock Text="{Binding LastParsedAt, StringFormat={}最后解析 · {0}}" Style="{StaticResource EyebrowText}" Margin="0,7,0,0" /></StackPanel></Border></Grid>
+                        </StackPanel>
+                    </TabItem>
+                    <TabItem Header="经济"><StackPanel Margin="6,14,6,6"><TextBlock Text="当前库存与月度收支；上方曲线展示所选资源的库存变化。" Style="{StaticResource MutedText}" Margin="0,0,0,8"/><DataGrid Style="{StaticResource TelemetryGrid}" ItemsSource="{Binding Resources}"><DataGrid.Columns><DataGridTextColumn Header="资源" Binding="{Binding Name}" Width="*"/><DataGridTextColumn Header="库存" Binding="{Binding Stockpile, StringFormat={}{0:N1}}" Width="*"/><DataGridTextColumn Header="月收支" Binding="{Binding Monthly, StringFormat={}{0:+0.0;-0.0;0.0}}" Width="*"/></DataGrid.Columns></DataGrid></StackPanel></TabItem>
+                    <TabItem Header="殖民地"><DataGrid Style="{StaticResource TelemetryGrid}" ItemsSource="{Binding Planets}" Margin="6,14,6,6"><DataGrid.RowDetailsTemplate><DataTemplate><TextBlock Text="{Binding Details}" FontFamily="{StaticResource DataFont}" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="10,6,10,12"/></DataTemplate></DataGrid.RowDetailsTemplate><DataGrid.Columns><DataGridTextColumn Header="殖民地" Binding="{Binding Name}" Width="*"/><DataGridTextColumn Header="星系" Binding="{Binding System}" Width="*"/><DataGridTextColumn Header="人口" Binding="{Binding Population}" Width="70"/><DataGridTextColumn Header="稳定" Binding="{Binding Stability}" Width="70"/><DataGridTextColumn Header="幸福" Binding="{Binding Happiness}" Width="70"/><DataGridTextColumn Header="岗位 / 空缺" Binding="{Binding Jobs}" Width="90"/><DataGridTextColumn Header="失业" Binding="{Binding Unemployment}" Width="70"/></DataGrid.Columns></DataGrid></TabItem>
+                    <TabItem Header="舰队"><DataGrid Style="{StaticResource TelemetryGrid}" ItemsSource="{Binding Fleets}" Margin="6,14,6,6"><DataGrid.Columns><DataGridTextColumn Header="舰队" Binding="{Binding Name}" Width="*"/><DataGridTextColumn Header="驻地" Binding="{Binding System}" Width="*"/><DataGridTextColumn Header="战力" Binding="{Binding Power, StringFormat={}{0:N0}}" Width="120"/><DataGridTextColumn Header="舰艇" Binding="{Binding Ships}" Width="80"/><DataGridTextColumn Header="角色" Binding="{Binding Role}" Width="120"/></DataGrid.Columns></DataGrid></TabItem>
+                    <TabItem Header="科研"><DataGrid Style="{StaticResource TelemetryGrid}" ItemsSource="{Binding Research}" Margin="6,14,6,6"><DataGrid.Columns><DataGridTextColumn Header="领域" Binding="{Binding Category}" Width="*"/><DataGridTextColumn Header="月产出" Binding="{Binding Monthly, StringFormat={}{0:N1}}" Width="110"/><DataGridTextColumn Header="当前项目" Binding="{Binding Current}" Width="2*"/><DataGridTextColumn Header="进度" Binding="{Binding Progress}" Width="100"/><DataGridTextColumn Header="能力" Binding="{Binding Capability}" Width="*"/></DataGrid.Columns></DataGrid></TabItem>
+                    <TabItem Header="外交"><Grid Margin="6,14,6,6"><Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="10"/><RowDefinition Height="*"/></Grid.RowDefinitions><DataGrid Style="{StaticResource TelemetryGrid}" ItemsSource="{Binding Countries}"><DataGrid.RowDetailsTemplate><DataTemplate><TextBlock Text="{Binding Details}" FontFamily="{StaticResource DataFont}" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="10,6,10,12"/></DataTemplate></DataGrid.RowDetailsTemplate><DataGrid.Columns><DataGridTextColumn Header="国家" Binding="{Binding Name}" Width="*"/><DataGridTextColumn Header="身份" Binding="{Binding Role}" Width="80"/><DataGridTextColumn Header="状态" Binding="{Binding War}" Width="80"/><DataGridTextColumn Header="政府" Binding="{Binding Government}" Width="*"/><DataGridTextColumn Header="伦理" Binding="{Binding Ethics}" Width="2*"/></DataGrid.Columns></DataGrid><DataGrid Grid.Row="2" Style="{StaticResource TelemetryGrid}" ItemsSource="{Binding Relations}"><DataGrid.Columns><DataGridTextColumn Header="来源" Binding="{Binding Source}" Width="*"/><DataGridTextColumn Header="目标" Binding="{Binding Target}" Width="*"/><DataGridTextColumn Header="评价" Binding="{Binding Opinion}" Width="70"/><DataGridTextColumn Header="信任" Binding="{Binding Trust}" Width="70"/><DataGridTextColumn Header="军力" Binding="{Binding Military}" Width="85"/><DataGridTextColumn Header="经济" Binding="{Binding Economy}" Width="85"/><DataGridTextColumn Header="科技" Binding="{Binding Technology}" Width="85"/><DataGridTextColumn Header="关系 / 条约" Binding="{Binding Tags}" Width="2*"/></DataGrid.Columns></DataGrid></Grid></TabItem>
+                    <TabItem Header="星系"><DataGrid Style="{StaticResource TelemetryGrid}" ItemsSource="{Binding Systems}" Margin="6,14,6,6"><DataGrid.Columns><DataGridTextColumn Header="星系" Binding="{Binding Name}" Width="*"/><DataGridTextColumn Header="所有者" Binding="{Binding Owner}" Width="*"/><DataGridCheckBoxColumn Header="殖民地" Binding="{Binding HasColony}" Width="100"/><DataGridCheckBoxColumn Header="恒星基地" Binding="{Binding HasStarbase}" Width="100"/></DataGrid.Columns></DataGrid></TabItem>
+                    <TabItem Header="事件"><DataGrid Style="{StaticResource TelemetryGrid}" ItemsSource="{Binding Events}" Margin="6,14,6,6"><DataGrid.RowDetailsTemplate><DataTemplate><TextBlock Text="{Binding Details}" FontFamily="{StaticResource DataFont}" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="10,6,10,12"/></DataTemplate></DataGrid.RowDetailsTemplate><DataGrid.Columns><DataGridTextColumn Header="日期" Binding="{Binding Date}" Width="110"/><DataGridTextColumn Header="类型" Binding="{Binding Type}" Width="*"/><DataGridTextColumn Header="发起方" Binding="{Binding Actor}" Width="*"/><DataGridTextColumn Header="目标" Binding="{Binding Target}" Width="*"/></DataGrid.Columns></DataGrid></TabItem>
+                    <TabItem Header="原始日志"><StackPanel Margin="6,14,6,6"><DockPanel Margin="0,0,0,8"><Button DockPanel.Dock="Right" Content="应用筛选" Style="{StaticResource SecondaryButton}" Command="{Binding FilterRawCommand}" Margin="10,0,0,0"/><TextBox DockPanel.Dock="Right" Text="{Binding RawSearch, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBox}" Width="220" ToolTip="按任意字段搜索"/><ComboBox ItemsSource="{Binding RawRecordTypes}" SelectedItem="{Binding RawRecordType}" Width="145"/><TextBlock Text="{Binding RawStatus}" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="12,0,0,0"/></DockPanel><DataGrid Style="{StaticResource TelemetryGrid}" ItemsSource="{Binding RawRecords}"><DataGrid.RowDetailsTemplate><DataTemplate><TextBlock Text="{Binding Details}" FontFamily="{StaticResource DataFont}" Foreground="{StaticResource AccentBrush}" TextWrapping="Wrap" Margin="10,8,10,14"/></DataTemplate></DataGrid.RowDetailsTemplate><DataGrid.Columns><DataGridTextColumn Header="类型" Binding="{Binding Type}" Width="120"/><DataGridTextColumn Header="日期" Binding="{Binding Date}" Width="110"/><DataGridTextColumn Header="序号" Binding="{Binding Sequence}" Width="70"/><DataGridTextColumn Header="接收时间" Binding="{Binding ReceivedAt}" Width="90"/><DataGridTextColumn Header="字段摘要" Binding="{Binding Summary}" Width="3*"/></DataGrid.Columns></DataGrid></StackPanel></TabItem>
+                </TabControl>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

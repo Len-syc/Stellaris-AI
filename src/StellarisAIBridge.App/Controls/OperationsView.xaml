@@ -1,0 +1,98 @@
+<UserControl x:Class="StellarisAIBridge.App.Controls.OperationsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             UseLayoutRounding="True"
+             SnapsToDevicePixels="True">
+    <StackPanel>
+        <DockPanel Margin="2,0,2,15">
+            <TextBlock Text="{Binding OperationsTitle}" DockPanel.Dock="Left" Foreground="{DynamicResource OrbitalTextBrush}" FontFamily="{StaticResource OrbitalFont}" FontSize="20" FontWeight="SemiBold" />
+        </DockPanel>
+
+        <Grid Margin="0,0,0,14">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="1.25*" /><ColumnDefinition Width="14" /><ColumnDefinition Width="0.8*" /></Grid.ColumnDefinitions>
+            <Border Style="{StaticResource OrbitalPanel}" Padding="14">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,10">
+                        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                            <TextBlock Text="{Binding AgendaTitle}" Foreground="{DynamicResource OrbitalTextBrush}" FontFamily="{StaticResource OrbitalFont}" FontSize="18" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding AgendaSubtitle}" Style="{StaticResource OrbitalLabel}" Foreground="{DynamicResource OrbitalAccentBrush}" Margin="8,7,0,0" />
+                        </StackPanel>
+                    </DockPanel>
+                    <ItemsControl ItemsSource="{Binding AgendaItems}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="{DynamicResource OrbitalLineStrongBrush}" BorderThickness="1" CornerRadius="6" Background="{DynamicResource OrbitalPanelRaisedBrush}" Padding="11" Margin="0,0,0,8">
+                                    <StackPanel>
+                                        <DockPanel>
+                                            <TextBlock Text="{Binding Title}" DockPanel.Dock="Left" Foreground="{DynamicResource OrbitalTextBrush}" FontFamily="{StaticResource OrbitalFont}" FontSize="12" FontWeight="SemiBold" />
+                                            <Border DockPanel.Dock="Right" Padding="6,4" CornerRadius="4" Background="{DynamicResource OrbitalPanelHoverBrush}"><TextBlock Text="{Binding State}" Style="{StaticResource OrbitalLabel}" Foreground="{DynamicResource OrbitalAccentBrush}" /></Border>
+                                        </DockPanel>
+                                        <Grid Margin="0,8,0,0"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><TextBlock Text="{Binding Support}" Style="{StaticResource OrbitalLabel}" /><TextBlock Grid.Column="1" Text="{Binding Duration}" Style="{StaticResource OrbitalLabel}" /></Grid>
+                                        <Grid Height="5" Margin="0,7,0,0" Background="{DynamicResource OrbitalLineBrush}"><Border HorizontalAlignment="Left" Background="{DynamicResource OrbitalAccentBrush}" Width="{Binding Progress}" /></Grid>
+                                        <Grid Margin="0,8,0,0"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><TextBlock Text="{Binding Impact}" Foreground="{DynamicResource OrbitalSuccessBrush}" FontSize="10" /><TextBlock Grid.Column="1" Text="{Binding Position}" Foreground="{DynamicResource OrbitalMutedTextBrush}" FontSize="10" /></Grid>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource OrbitalPanel}" Padding="14">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,7"><TextBlock Text="{Binding ChangeLogTitle}" DockPanel.Dock="Left" Foreground="{DynamicResource OrbitalMutedTextBrush}" FontFamily="{StaticResource OrbitalDataFont}" FontSize="10" /><TextBlock Text="{Binding ChangeLogSubtitle}" DockPanel.Dock="Right" Foreground="{DynamicResource OrbitalAccentBrush}" FontFamily="{StaticResource OrbitalDataFont}" FontSize="10" /></DockPanel>
+                    <ItemsControl ItemsSource="{Binding ChangeLog}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,7" MinHeight="25">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="16" /><ColumnDefinition Width="65" /><ColumnDefinition /></Grid.ColumnDefinitions>
+                                    <Ellipse Width="8" Height="8" VerticalAlignment="Center" Fill="{DynamicResource OrbitalSuccessBrush}">
+                                        <Ellipse.Style><Style TargetType="Ellipse"><Setter Property="Fill" Value="{DynamicResource OrbitalSuccessBrush}" /><Style.Triggers><DataTrigger Binding="{Binding Severity}" Value="Risk"><Setter Property="Fill" Value="{DynamicResource OrbitalDangerBrush}" /></DataTrigger><DataTrigger Binding="{Binding Severity}" Value="Watch"><Setter Property="Fill" Value="{DynamicResource OrbitalWarningBrush}" /></DataTrigger></Style.Triggers></Style></Ellipse.Style>
+                                    </Ellipse>
+                                    <TextBlock Grid.Column="1" Text="{Binding Time}" Style="{StaticResource OrbitalLabel}" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Detail}" Foreground="{DynamicResource OrbitalTextBrush}" FontSize="11" VerticalAlignment="Center" TextWrapping="Wrap" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Border Style="{StaticResource OrbitalPanel}" Padding="15">
+            <StackPanel>
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                        <TextBlock Text="{Binding ChartTitle}" Foreground="{DynamicResource OrbitalTextBrush}" FontFamily="{StaticResource OrbitalFont}" FontSize="17" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding ChartRange}" Style="{StaticResource OrbitalLabel}" Margin="8,6,0,0" />
+                    </StackPanel>
+                    <Expander DockPanel.Dock="Right" Header="{Binding ChartTitle}" Foreground="{DynamicResource OrbitalTextBrush}" Background="{DynamicResource OrbitalPanelRaisedBrush}" BorderBrush="{DynamicResource OrbitalLineStrongBrush}" BorderThickness="1" Padding="8,5">
+                        <ItemsControl ItemsSource="{Binding ResourceSeries}"><ItemsControl.ItemTemplate><DataTemplate><CheckBox Style="{StaticResource OrbitalCheckBox}" Content="{Binding Name}" IsChecked="{Binding IsVisible, Mode=TwoWay}" /></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+                    </Expander>
+                </DockPanel>
+
+                <ItemsControl ItemsSource="{Binding ResourceSeries}" Margin="0,10,0,0">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="6" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemContainerStyle><Style TargetType="ContentPresenter"><Setter Property="Margin" Value="0,0,10,0" /></Style></ItemsControl.ItemContainerStyle>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Height="88" Padding="13,10" BorderBrush="{DynamicResource OrbitalLineStrongBrush}" BorderThickness="1" CornerRadius="7" Background="{DynamicResource OrbitalPanelRaisedBrush}" Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}">
+                                <Grid><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions><TextBlock Text="{Binding Name}" Foreground="{DynamicResource OrbitalMutedTextBrush}" FontSize="11" /><TextBlock Grid.Row="1" Text="{Binding Value}" Style="{StaticResource OrbitalResourceValue}" FontFamily="{StaticResource OrbitalDataFont}" FontSize="22" FontWeight="Bold" Margin="0,2,0,0" VerticalAlignment="Center" /><TextBlock Grid.Row="2" Text="{Binding Change}" Foreground="{DynamicResource OrbitalMutedTextBrush}" FontSize="10" TextTrimming="CharacterEllipsis" /></Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Viewbox Stretch="Fill" Margin="0,10,0,0" Height="420">
+                    <Canvas Width="1000" Height="260">
+                        <Path Data="M58,25 H976 M58,61 H976 M58,97 H976 M58,133 H976 M58,169 H976 M58,205 H976" Stroke="{DynamicResource OrbitalLineBrush}" StrokeThickness="1" />
+                        <Path Data="M58,176 H976" Stroke="{DynamicResource OrbitalDangerBrush}" StrokeThickness="1" StrokeDashArray="6,6" Opacity="0.8" />
+                        <ItemsControl ItemsSource="{Binding ChartAxisLabels}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><Canvas /></ItemsPanelTemplate></ItemsControl.ItemsPanel><ItemsControl.ItemContainerStyle><Style TargetType="ContentPresenter"><Setter Property="Canvas.Left" Value="{Binding X}" /><Setter Property="Canvas.Top" Value="{Binding Y}" /></Style></ItemsControl.ItemContainerStyle><ItemsControl.ItemTemplate><DataTemplate><TextBlock Text="{Binding Text}" Foreground="{DynamicResource OrbitalMutedTextBrush}" FontFamily="{StaticResource OrbitalDataFont}" FontSize="13" /></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+                        <ItemsControl ItemsSource="{Binding ChartMonthLabels}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><Canvas /></ItemsPanelTemplate></ItemsControl.ItemsPanel><ItemsControl.ItemContainerStyle><Style TargetType="ContentPresenter"><Setter Property="Canvas.Left" Value="{Binding X}" /><Setter Property="Canvas.Top" Value="{Binding Y}" /></Style></ItemsControl.ItemContainerStyle><ItemsControl.ItemTemplate><DataTemplate><TextBlock Text="{Binding Text}" Foreground="{DynamicResource OrbitalMutedTextBrush}" FontFamily="{StaticResource OrbitalDataFont}" FontSize="12" /></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+                        <ItemsControl ItemsSource="{Binding ResourceSeries}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><Canvas /></ItemsPanelTemplate></ItemsControl.ItemsPanel><ItemsControl.ItemTemplate><DataTemplate><Path Data="{Binding Geometry}" Style="{StaticResource OrbitalResourceLine}" StrokeThickness="4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" /></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+                    </Canvas>
+                </Viewbox>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

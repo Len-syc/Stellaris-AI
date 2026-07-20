@@ -1,0 +1,17 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style x:Key="FlowPulse" TargetType="Ellipse">
+        <Setter Property="Opacity" Value="0.95" />
+        <Style.Triggers>
+            <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+                <BeginStoryboard>
+                    <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                        <DoubleAnimation Storyboard.TargetProperty="Opacity" From="1" To="0.2" Duration="0:0:0.7" />
+                        <DoubleAnimation Storyboard.TargetProperty="Width" From="5" To="9" Duration="0:0:0.7" />
+                        <DoubleAnimation Storyboard.TargetProperty="Height" From="5" To="9" Duration="0:0:0.7" />
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>

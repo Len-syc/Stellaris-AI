@@ -1,0 +1,4 @@
+interface:
+  display_name: "Stellaris Save Query"
+  short_description: "Query indexed Stellaris campaign data"
+  default_prompt: "Use $query-stellaris-save to answer a question about the current Stellaris campaign from indexed save data."

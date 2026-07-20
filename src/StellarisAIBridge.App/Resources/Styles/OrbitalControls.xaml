@@ -1,0 +1,312 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style x:Key="OrbitalPanel" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource OrbitalPanelBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource OrbitalLineBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="10" />
+    </Style>
+
+    <Style x:Key="OrbitalHeaderButton" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource OrbitalPanelRaisedBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OrbitalTextBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource OrbitalLineStrongBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="11,8" />
+        <Setter Property="FontFamily" Value="{StaticResource OrbitalFont}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Root" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource OrbitalAccentBrush}" /><Setter TargetName="Root" Property="Background" Value="{DynamicResource OrbitalPanelHoverBrush}" /></Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="Root" Property="Opacity" Value="0.75" /></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="OrbitalToggle" TargetType="ToggleButton">
+        <Setter Property="Background" Value="{DynamicResource OrbitalPanelRaisedBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OrbitalMutedTextBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource OrbitalLineStrongBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="11,8" />
+        <Setter Property="FontFamily" Value="{StaticResource OrbitalFont}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="Root" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource OrbitalAccentBrush}" /><Setter TargetName="Root" Property="Background" Value="{DynamicResource OrbitalPanelHoverBrush}" /></Trigger>
+                        <Trigger Property="IsChecked" Value="True"><Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource OrbitalAccentBrush}" /><Setter TargetName="Root" Property="Background" Value="{DynamicResource OrbitalPanelHoverBrush}" /><Setter Property="Foreground" Value="{DynamicResource OrbitalTextBrush}" /></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Foreground" Value="{DynamicResource OrbitalMutedTextBrush}" />
+        <Style.Triggers>
+            <Trigger Property="IsChecked" Value="True"><Setter Property="Foreground" Value="{DynamicResource OrbitalTextBrush}" /><Setter Property="BorderBrush" Value="{DynamicResource OrbitalAccentBrush}" /><Setter Property="Background" Value="{DynamicResource OrbitalPanelHoverBrush}" /></Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <ControlTemplate x:Key="OrbitalVerticalScrollBarTemplate" TargetType="ScrollBar">
+        <Border Background="{DynamicResource OrbitalScrollTrackBrush}" BorderBrush="{DynamicResource OrbitalLineBrush}" BorderThickness="1,0,0,0">
+            <Track x:Name="PART_Track" Orientation="Vertical" IsDirectionReversed="True" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" ViewportSize="{TemplateBinding ViewportSize}">
+                <Track.DecreaseRepeatButton><RepeatButton Command="{x:Static ScrollBar.PageUpCommand}" CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}" Opacity="0" /></Track.DecreaseRepeatButton>
+                <Track.Thumb>
+                    <Thumb>
+                        <Thumb.Template>
+                            <ControlTemplate TargetType="Thumb">
+                                <Border x:Name="ThumbRoot" Margin="2" Background="{DynamicResource OrbitalScrollThumbBrush}" CornerRadius="4" />
+                                <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ThumbRoot" Property="Background" Value="{DynamicResource OrbitalScrollThumbHoverBrush}" /></Trigger><Trigger Property="IsDragging" Value="True"><Setter TargetName="ThumbRoot" Property="Background" Value="{DynamicResource OrbitalAccentBrush}" /></Trigger></ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Thumb.Template>
+                    </Thumb>
+                </Track.Thumb>
+                <Track.IncreaseRepeatButton><RepeatButton Command="{x:Static ScrollBar.PageDownCommand}" CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}" Opacity="0" /></Track.IncreaseRepeatButton>
+            </Track>
+        </Border>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="OrbitalHorizontalScrollBarTemplate" TargetType="ScrollBar">
+        <Border Background="{DynamicResource OrbitalScrollTrackBrush}" BorderBrush="{DynamicResource OrbitalLineBrush}" BorderThickness="0,1,0,0">
+            <Track x:Name="PART_Track" Orientation="Horizontal" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" ViewportSize="{TemplateBinding ViewportSize}">
+                <Track.DecreaseRepeatButton><RepeatButton Command="{x:Static ScrollBar.PageLeftCommand}" CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}" Opacity="0" /></Track.DecreaseRepeatButton>
+                <Track.Thumb>
+                    <Thumb>
+                        <Thumb.Template>
+                            <ControlTemplate TargetType="Thumb">
+                                <Border x:Name="ThumbRoot" Margin="2" Background="{DynamicResource OrbitalScrollThumbBrush}" CornerRadius="4" />
+                                <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ThumbRoot" Property="Background" Value="{DynamicResource OrbitalScrollThumbHoverBrush}" /></Trigger><Trigger Property="IsDragging" Value="True"><Setter TargetName="ThumbRoot" Property="Background" Value="{DynamicResource OrbitalAccentBrush}" /></Trigger></ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Thumb.Template>
+                    </Thumb>
+                </Track.Thumb>
+                <Track.IncreaseRepeatButton><RepeatButton Command="{x:Static ScrollBar.PageRightCommand}" CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}" Opacity="0" /></Track.IncreaseRepeatButton>
+            </Track>
+        </Border>
+    </ControlTemplate>
+
+    <Style TargetType="ScrollBar">
+        <Setter Property="Width" Value="10" />
+        <Setter Property="MinWidth" Value="10" />
+        <Setter Property="Background" Value="{DynamicResource OrbitalScrollTrackBrush}" />
+        <Setter Property="Template" Value="{StaticResource OrbitalVerticalScrollBarTemplate}" />
+        <Style.Triggers>
+            <Trigger Property="Orientation" Value="Horizontal"><Setter Property="Height" Value="10" /><Setter Property="MinHeight" Value="10" /><Setter Property="Width" Value="Auto" /><Setter Property="Template" Value="{StaticResource OrbitalHorizontalScrollBarTemplate}" /></Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="ScrollViewer">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource OrbitalTextBrush}" />
+    </Style>
+
+    <Style x:Key="OrbitalSlider" TargetType="Slider">
+        <Setter Property="Height" Value="24" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Slider">
+                    <Grid VerticalAlignment="Center">
+                        <Border Height="4" Background="{DynamicResource OrbitalLineStrongBrush}" CornerRadius="2" />
+                        <Track x:Name="PART_Track" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+                            <Track.DecreaseRepeatButton>
+                                <RepeatButton Command="{x:Static Slider.DecreaseLarge}" CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}">
+                                    <RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Height="4" Background="{DynamicResource OrbitalAccentBrush}" CornerRadius="2" /></ControlTemplate></RepeatButton.Template>
+                                </RepeatButton>
+                            </Track.DecreaseRepeatButton>
+                            <Track.Thumb>
+                                <Thumb Width="12" Height="12">
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Border x:Name="ThumbRoot" Background="{DynamicResource OrbitalTextBrush}" BorderBrush="{DynamicResource OrbitalAccentBrush}" BorderThickness="2" CornerRadius="6" />
+                                            <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ThumbRoot" Property="Background" Value="{DynamicResource OrbitalAccentBrush}" /></Trigger><Trigger Property="IsDragging" Value="True"><Setter TargetName="ThumbRoot" Property="Background" Value="{DynamicResource OrbitalSuccessBrush}" /></Trigger></ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                            <Track.IncreaseRepeatButton>
+                                <RepeatButton Command="{x:Static Slider.IncreaseLarge}" CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}">
+                                    <RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Height="4" Background="Transparent" /></ControlTemplate></RepeatButton.Template>
+                                </RepeatButton>
+                            </Track.IncreaseRepeatButton>
+                        </Track>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="ComboBoxItem">
+        <Setter Property="Foreground" Value="{DynamicResource OrbitalTextBrush}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="9,5" />
+        <Setter Property="MinHeight" Value="28" />
+        <Setter Property="FontFamily" Value="{StaticResource OrbitalFont}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBoxItem">
+                    <Border x:Name="ItemRoot" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True"><ContentPresenter VerticalAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" ContentStringFormat="{TemplateBinding ContentStringFormat}" /></Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="ItemRoot" Property="Background" Value="{DynamicResource OrbitalControlHoverBrush}" /></Trigger>
+                        <Trigger Property="IsSelected" Value="True"><Setter TargetName="ItemRoot" Property="Background" Value="{DynamicResource OrbitalControlSelectedBrush}" /><Setter Property="Foreground" Value="{DynamicResource OrbitalTextBrush}" /></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45" /></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="ComboBox">
+        <Setter Property="Foreground" Value="{DynamicResource OrbitalTextBrush}" />
+        <Setter Property="Background" Value="{DynamicResource OrbitalControlBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource OrbitalLineStrongBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontFamily" Value="{StaticResource OrbitalFont}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Padding" Value="9,4" />
+        <Setter Property="MinHeight" Value="30" />
+        <Setter Property="MaxDropDownHeight" Value="180" />
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBox">
+                    <Grid SnapsToDevicePixels="True">
+                        <ToggleButton x:Name="ToggleButton" Focusable="False" IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Foreground="{TemplateBinding Foreground}">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton">
+                                    <Border x:Name="ToggleRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4">
+                                        <Grid>
+                                            <ContentPresenter Margin="{Binding Padding, RelativeSource={RelativeSource AncestorType=ComboBox}}" Content="{Binding SelectionBoxItem, RelativeSource={RelativeSource AncestorType=ComboBox}}" ContentTemplate="{Binding SelectionBoxItemTemplate, RelativeSource={RelativeSource AncestorType=ComboBox}}" ContentTemplateSelector="{Binding ItemTemplateSelector, RelativeSource={RelativeSource AncestorType=ComboBox}}" ContentStringFormat="{Binding SelectionBoxItemStringFormat, RelativeSource={RelativeSource AncestorType=ComboBox}}" VerticalAlignment="Center" HorizontalAlignment="Left" RecognizesAccessKey="True" />
+                                            <Path Data="M 0,0 L 8,0 L 4,5 Z" Fill="{DynamicResource OrbitalTextBrush}" Width="8" Height="5" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                        </Grid>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ToggleRoot" Property="Background" Value="{DynamicResource OrbitalControlHoverBrush}" /><Setter TargetName="ToggleRoot" Property="BorderBrush" Value="{DynamicResource OrbitalAccentBrush}" /></Trigger>
+                                        <Trigger Property="IsChecked" Value="True"><Setter TargetName="ToggleRoot" Property="Background" Value="{DynamicResource OrbitalControlHoverBrush}" /><Setter TargetName="ToggleRoot" Property="BorderBrush" Value="{DynamicResource OrbitalAccentBrush}" /></Trigger>
+                                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="ToggleRoot" Property="Opacity" Value="0.45" /></Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+                        <Popup x:Name="PART_Popup" AllowsTransparency="True" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" PopupAnimation="Fade" Focusable="False">
+                            <Border x:Name="PopupBorder" MinWidth="{Binding ActualWidth, ElementName=ToggleButton}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,4,0,0" Background="{DynamicResource OrbitalPopupBrush}" BorderBrush="{DynamicResource OrbitalAccentBrush}" BorderThickness="1" CornerRadius="4" SnapsToDevicePixels="True">
+                                <ScrollViewer CanContentScroll="True" Background="{DynamicResource OrbitalPopupBrush}" Foreground="{DynamicResource OrbitalTextBrush}" Padding="2"><ItemsPresenter /></ScrollViewer>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45" /></Trigger></ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="OrbitalComboBox" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+        <Setter Property="MinWidth" Value="116" />
+    </Style>
+
+    <Style x:Key="OrbitalCaptionButton" TargetType="Button">
+        <Setter Property="Width" Value="46" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource OrbitalMutedTextBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="CaptionRoot" Background="{TemplateBinding Background}"><ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="CaptionRoot" Property="Background" Value="{DynamicResource OrbitalPanelHoverBrush}" /><Setter Property="Foreground" Value="{DynamicResource OrbitalTextBrush}" /></Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="CaptionRoot" Property="Opacity" Value="0.72" /></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="OrbitalCloseCaptionButton" TargetType="Button" BasedOn="{StaticResource OrbitalCaptionButton}">
+        <Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="{DynamicResource OrbitalCloseHoverBrush}" /><Setter Property="Foreground" Value="{DynamicResource OrbitalTextBrush}" /></Trigger></Style.Triggers>
+    </Style>
+
+    <Style x:Key="OrbitalNodeButton" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource OrbitalPanelRaisedBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OrbitalTextBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource OrbitalLineStrongBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="15" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Root" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource OrbitalAccentBrush}" /><Setter TargetName="Root" Property="Background" Value="{DynamicResource OrbitalPanelHoverBrush}" /></Trigger>
+                        <DataTrigger Binding="{Binding Severity}" Value="Risk"><Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource OrbitalDangerBrush}" /><Setter TargetName="Root" Property="Background" Value="{DynamicResource OrbitalDangerSoftBrush}" /></DataTrigger>
+                        <DataTrigger Binding="{Binding Severity}" Value="Watch"><Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource OrbitalWarningBrush}" /><Setter TargetName="Root" Property="Background" Value="{DynamicResource OrbitalWatchSoftBrush}" /></DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="OrbitalLabel" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource OrbitalDataFont}" />
+        <Setter Property="FontSize" Value="10" />
+        <Setter Property="Foreground" Value="{DynamicResource OrbitalMutedTextBrush}" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <Style x:Key="OrbitalCloseButton" TargetType="Button" BasedOn="{StaticResource OrbitalHeaderButton}">
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="Padding" Value="9,6" />
+    </Style>
+
+    <Style x:Key="OrbitalCheckBox" TargetType="CheckBox">
+        <Setter Property="Foreground" Value="{DynamicResource OrbitalTextBrush}" />
+        <Setter Property="FontFamily" Value="{StaticResource OrbitalFont}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Margin" Value="0,4" />
+    </Style>
+
+    <Style x:Key="OrbitalResourceValue" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource OrbitalTextBrush}" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Key}" Value="energy"><Setter Property="Foreground" Value="{DynamicResource OrbitalEnergyBrush}" /></DataTrigger>
+            <DataTrigger Binding="{Binding Key}" Value="minerals"><Setter Property="Foreground" Value="{DynamicResource OrbitalMineralBrush}" /></DataTrigger>
+            <DataTrigger Binding="{Binding Key}" Value="alloys"><Setter Property="Foreground" Value="{DynamicResource OrbitalAlloyBrush}" /></DataTrigger>
+            <DataTrigger Binding="{Binding Key}" Value="goods"><Setter Property="Foreground" Value="{DynamicResource OrbitalGoodsBrush}" /></DataTrigger>
+            <DataTrigger Binding="{Binding Key}" Value="gas"><Setter Property="Foreground" Value="{DynamicResource OrbitalGasBrush}" /></DataTrigger>
+            <DataTrigger Binding="{Binding Key}" Value="motes"><Setter Property="Foreground" Value="{DynamicResource OrbitalMotesBrush}" /></DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="OrbitalResourceLine" TargetType="Path">
+        <Setter Property="Stroke" Value="{DynamicResource OrbitalTextBrush}" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Key}" Value="energy"><Setter Property="Stroke" Value="{DynamicResource OrbitalEnergyBrush}" /></DataTrigger>
+            <DataTrigger Binding="{Binding Key}" Value="minerals"><Setter Property="Stroke" Value="{DynamicResource OrbitalMineralBrush}" /></DataTrigger>
+            <DataTrigger Binding="{Binding Key}" Value="alloys"><Setter Property="Stroke" Value="{DynamicResource OrbitalAlloyBrush}" /></DataTrigger>
+            <DataTrigger Binding="{Binding Key}" Value="goods"><Setter Property="Stroke" Value="{DynamicResource OrbitalGoodsBrush}" /></DataTrigger>
+            <DataTrigger Binding="{Binding Key}" Value="gas"><Setter Property="Stroke" Value="{DynamicResource OrbitalGasBrush}" /></DataTrigger>
+            <DataTrigger Binding="{Binding Key}" Value="motes"><Setter Property="Stroke" Value="{DynamicResource OrbitalMotesBrush}" /></DataTrigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>

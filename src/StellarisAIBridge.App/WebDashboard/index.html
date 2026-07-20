@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>帝国态势</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script type="module" src="dashboard.js"></script>
+</head>
+<body>
+  <main id="dashboard" aria-live="polite" aria-busy="true">
+    <section class="loading" aria-label="正在加载仪表盘">
+      <span class="loading-mark">◈</span>
+      <p>正在等待本地遥测状态…</p>
+    </section>
+  </main>
+  <dialog id="priority-dialog" aria-labelledby="priority-title"></dialog>
+</body>
+</html>
