@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
     [switch]$SkipTests,
+    [switch]$SkipValidation,
     [switch]$SkipInstaller,
     [switch]$ReusePiBuild,
     [switch]$DeployToRelease
@@ -18,8 +19,8 @@ $wikiSourceRoot = 'D:\Stellari\Wiki'
 $installerScript = Join-Path $root 'installer\StellarisAIBridge.iss'
 $artifacts = Join-Path $root 'artifacts'
 $staging = Join-Path $artifacts 'release-staging'
-$releaseDirectory = Join-Path $artifacts 'releases\v0.2.0'
-$setupFile = Join-Path $releaseDirectory 'Stellaris-AI-Bridge-Setup-v0.2.0.exe'
+$releaseDirectory = Join-Path $artifacts 'releases\v0.4.0'
+$setupFile = Join-Path $releaseDirectory 'Stellaris-AI-Bridge-Setup-v0.4.0.exe'
 $nodeVersion = 'v24.15.0'
 $nodeArchiveName = "node-$nodeVersion-win-x64.zip"
 $nodeDistribution = "https://nodejs.org/dist/$nodeVersion"
@@ -113,6 +114,9 @@ function Copy-PiRuntime([string]$Destination) {
     $destinationRoot = Assert-WorkspacePath $Destination
     $nodeDestination = Join-Path $destinationRoot 'runtime\node'
     $piDestination = Join-Path $destinationRoot 'pi-web'
+    if (Test-Path -LiteralPath $piDestination) {
+        Remove-Item -LiteralPath $piDestination -Recurse -Force
+    }
     New-Item -ItemType Directory -Force -Path $nodeDestination, $piDestination | Out-Null
 
     Copy-Item -LiteralPath (Join-Path $nodeHome 'node.exe') -Destination (Join-Path $nodeDestination 'node.exe') -Force
@@ -702,19 +706,31 @@ Get-ChildItem -LiteralPath $stagingRoot -Recurse -File -Filter '*.pdb' | Remove-
     Copy-WikiData $staging
     Remove-BuildPaths $staging
 Write-DependencyNotices $staging
-foreach ($document in @('README.md', 'THIRD-PARTY-NOTICES.txt', 'RELEASE-NOTES-v0.2.0.md')) {
+foreach ($document in @('README.md', 'THIRD-PARTY-NOTICES.txt', 'RELEASE-NOTES-v0.4.0.md')) {
     Copy-Item -LiteralPath (Join-Path $root $document) -Destination (Join-Path $staging $document) -Force
     Copy-Item -LiteralPath (Join-Path $root $document) -Destination (Join-Path $releaseDirectory $document) -Force
 }
 
-Test-ReleaseContents $staging
-Test-StandaloneServer $staging
+if (-not $SkipValidation) {
+    Test-ReleaseContents $staging
+    Test-StandaloneServer $staging
+}
+else {
+    Write-Host 'Release content and standalone validation skipped.'
+}
 
 # Keep normal build outputs runnable after this release preparation. These are
 # build artifacts only; user data remains under LocalAppData and D:\Stellari.
 foreach ($configuration in @('Debug', 'Release')) {
     $output = Join-Path $root "src\StellarisAIBridge.App\bin\$configuration\net8.0-windows\win-x64"
-    if (Test-Path -LiteralPath $output) { Copy-PiRuntime $output }
+    if (Test-Path -LiteralPath $output) {
+        try {
+            Copy-PiRuntime $output
+        }
+        catch {
+            Write-Warning "Skipping local $configuration Pi Web output refresh: $($_.Exception.Message)"
+        }
+    }
 }
 
 if ($DeployToRelease) {

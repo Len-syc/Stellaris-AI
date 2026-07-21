@@ -1,5 +1,8 @@
+using System.Diagnostics;
 using System.Windows;
 using System.IO;
+using System.Runtime.InteropServices;
+using System.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -15,12 +18,23 @@ namespace StellarisAIBridge.App;
 
 public partial class App
 {
+    private const string SingleInstanceMutexName = "StellarisAIBridge.SingleInstance";
+    private const int SwRestore = 9;
+
     private IHost? _host;
+    private Mutex? _singleInstanceMutex;
     public static IServiceProvider Services => ((App)Current)._host?.Services ?? throw new InvalidOperationException("Application services are not available.");
 
     protected override async void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        if (!TryAcquireSingleInstance())
+        {
+            TryActivateExistingInstance();
+            Shutdown();
+            return;
+        }
+
         try
         {
             var paths = RuntimePaths.Default;
@@ -78,6 +92,7 @@ public partial class App
                     services.AddSingleton<IPiWebHost>(provider => provider.GetRequiredService<PiWebHostService>());
                     services.AddSingleton<LegacyAiCleanupService>();
                     services.AddSingleton<SavePreviewDialogService>();
+                    services.AddSingleton<IUpdateService, UpdateService>();
                     services.AddSingleton<MainWindow>();
                 })
                 .Build();
@@ -138,6 +153,59 @@ public partial class App
                 }
             }
         }
+
+        try
+        {
+            _singleInstanceMutex?.ReleaseMutex();
+        }
+        catch (ApplicationException)
+        {
+            // The mutex is released automatically if startup failed or the process is terminating.
+        }
+        finally
+        {
+            _singleInstanceMutex?.Dispose();
+            _singleInstanceMutex = null;
+        }
+
         base.OnExit(e);
     }
+
+    private bool TryAcquireSingleInstance()
+    {
+        _singleInstanceMutex = new Mutex(true, SingleInstanceMutexName, out var createdNew);
+        if (createdNew) return true;
+
+        _singleInstanceMutex.Dispose();
+        _singleInstanceMutex = null;
+        return false;
+    }
+
+    private static void TryActivateExistingInstance()
+    {
+        try
+        {
+            var currentProcessId = Environment.ProcessId;
+            foreach (var process in Process.GetProcessesByName(Process.GetCurrentProcess().ProcessName))
+            {
+                using (process)
+                {
+                    if (process.Id == currentProcessId || process.MainWindowHandle == IntPtr.Zero) continue;
+                    ShowWindow(process.MainWindowHandle, SwRestore);
+                    SetForegroundWindow(process.MainWindowHandle);
+                    return;
+                }
+            }
+        }
+        catch
+        {
+            // A second launch should still exit even if the existing window cannot be activated.
+        }
+    }
+
+    [DllImport("user32.dll")]
+    private static extern bool SetForegroundWindow(IntPtr windowHandle);
+
+    [DllImport("user32.dll")]
+    private static extern bool ShowWindow(IntPtr windowHandle, int command);
 }

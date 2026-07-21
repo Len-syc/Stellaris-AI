@@ -1,31 +1,38 @@
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Media;
 using StellarisAIBridge.App.Services;
 using StellarisAIBridge.App.ViewModels;
+using StellarisAIBridge.App.Views;
 using StellarisAIBridge.Infrastructure.Configuration;
 
 namespace StellarisAIBridge.App;
 
 public partial class MainWindow : Window
 {
+    private const string UpdateUrl = "https://github.com/Len-syc/Stellaris-AI";
     private const int WmGetMinMaxInfo = 0x0024;
     private const uint MonitorDefaultToNearest = 0x00000002;
 
     private readonly GlobalHotkeyService _hotkey;
     private readonly IBridgeSettingsStore _settings;
+    private readonly IUpdateService _updates;
     private ShellViewModel? _shell;
     private HwndSource? _windowSource;
+    private bool _isCheckingForUpdates;
+    private bool _automaticUpdateCheckStarted;
 
-    public MainWindow(GlobalHotkeyService hotkey, IBridgeSettingsStore settings)
+    public MainWindow(GlobalHotkeyService hotkey, IBridgeSettingsStore settings, IUpdateService updates)
     {
         _hotkey = hotkey;
         _settings = settings;
+        _updates = updates;
         SourceInitialized += OnSourceInitialized;
         InitializeComponent();
         DataContextChanged += OnDataContextChanged;
-        Loaded += (_, _) => UpdateHeaderLayout();
+        Loaded += OnLoaded;
         SizeChanged += (_, _) => UpdateHeaderLayout();
         Closed += OnClosed;
         _hotkey.Pressed += OnHotkeyPressed;
@@ -77,6 +84,16 @@ public partial class MainWindow : Window
         _shell = eventArgs.NewValue as ShellViewModel;
     }
 
+    private void OnLoaded(object sender, RoutedEventArgs eventArgs)
+    {
+        UpdateHeaderLayout();
+        _updates.CleanupStaleDownloads();
+        if (_automaticUpdateCheckStarted) return;
+
+        _automaticUpdateCheckStarted = true;
+        _ = CheckForUpdatesAsync(automatic: true);
+    }
+
     private void UpdateHeaderLayout()
     {
         var labels = ActualWidth >= 1440 ? Visibility.Visible : Visibility.Collapsed;
@@ -86,7 +103,100 @@ public partial class MainWindow : Window
         KnowledgeNavLabel.Visibility = labels;
         AuditNavLabel.Visibility = labels;
         SettingsNavLabel.Visibility = labels;
+        UpdateNavLabel.Visibility = labels;
+        GitHubNavLabel.Visibility = labels;
         HeaderMetrics.Visibility = ActualWidth >= 1880 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private async void CheckForUpdatesButton_Click(object sender, RoutedEventArgs eventArgs)
+    {
+        await CheckForUpdatesAsync(automatic: false);
+    }
+
+    private void OpenGitHubButton_Click(object sender, RoutedEventArgs eventArgs)
+    {
+        try
+        {
+            Process.Start(new ProcessStartInfo(UpdateUrl) { UseShellExecute = true });
+        }
+        catch (Exception exception)
+        {
+            MessageBox.Show(this, $"无法打开 GitHub：{exception.Message}", "Stellaris AI Bridge", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+    }
+
+    private async Task CheckForUpdatesAsync(bool automatic)
+    {
+        if (_isCheckingForUpdates) return;
+
+        _isCheckingForUpdates = true;
+        CheckForUpdatesButton.IsEnabled = false;
+        UpdateNavLabel.Text = "检查中…";
+        try
+        {
+            var result = await _updates.CheckLatestAsync();
+            if (!result.Succeeded)
+            {
+                if (!automatic)
+                {
+                    MessageBox.Show(this, result.ErrorMessage ?? "无法检查更新。", "检查更新失败", MessageBoxButton.OK, MessageBoxImage.Warning);
+                }
+
+                return;
+            }
+
+            if (result.Update is null)
+            {
+                if (!automatic)
+                {
+                    MessageBox.Show(this, "当前已是最新版本。", "检查更新", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+
+                return;
+            }
+
+            var dialog = new UpdateDialog(result.Update) { Owner = this };
+            if (dialog.ShowDialog() != true || !dialog.InstallRequested) return;
+
+            await DownloadAndInstallAsync(result.Update);
+        }
+        catch (Exception exception)
+        {
+            MessageBox.Show(this, $"更新失败：{exception.Message}", "Stellaris AI Bridge", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+        finally
+        {
+            _isCheckingForUpdates = false;
+            CheckForUpdatesButton.IsEnabled = true;
+            UpdateNavLabel.Text = "检查更新";
+        }
+    }
+
+    private async Task DownloadAndInstallAsync(UpdateInfo update)
+    {
+        var progressDialog = new UpdateProgressDialog { Owner = this };
+        progressDialog.Show();
+        IsEnabled = false;
+
+        string? installerPath = null;
+        try
+        {
+            var progress = new Progress<UpdateDownloadProgress>(progressDialog.UpdateProgress);
+            var downloadedInstallerPath = await _updates.DownloadInstallerAsync(update, progress);
+            installerPath = downloadedInstallerPath;
+            var process = Process.Start(new ProcessStartInfo(downloadedInstallerPath) { UseShellExecute = true });
+            if (process is null) throw new InvalidOperationException("无法启动更新安装程序。");
+        }
+        finally
+        {
+            if (progressDialog.IsVisible) progressDialog.Close();
+            IsEnabled = true;
+        }
+
+        if (installerPath is not null)
+        {
+            Application.Current.Shutdown();
+        }
     }
 
     private void OnHotkeyPressed(object? sender, EventArgs eventArgs)

@@ -1,9 +1,9 @@
 #define MyAppName "Stellaris AI Bridge"
-#define MyAppVersion "0.2.0"
+#define MyAppVersion "0.4.0"
 #define MyAppPublisher "Stellaris AI Bridge"
 #define MyAppExeName "StellarisAIBridge.exe"
 #define SourceDir "..\artifacts\release-staging"
-#define OutputDir "..\artifacts\releases\v0.2.0"
+#define OutputDir "..\artifacts\releases\v0.4.0"
 #define WikiSourceDir "..\artifacts\release-staging\Wiki"
 #define WikiDestDir "D:\Stellari\Wiki"
 
@@ -24,6 +24,8 @@ OutputBaseFilename=Stellaris-AI-Bridge-Setup-v{#MyAppVersion}
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
+CloseApplications=yes
+RestartApplications=no
 UninstallDisplayName={#MyAppName}
 UninstallDisplayIcon={app}\{#MyAppExeName}
 SetupLogging=yes

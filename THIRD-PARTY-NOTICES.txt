@@ -1,4 +1,4 @@
-Stellaris AI Bridge v0.2.0 includes third-party software under its original licenses:
+Stellaris AI Bridge v0.4.0 includes third-party software under its original licenses:
 
 - Node.js 24.15.0 and its bundled components — Node.js contributors
 - Pi Web 0.7.16 — agegr contributors, MIT

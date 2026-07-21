@@ -83,6 +83,18 @@
                                 <TextBlock x:Name="SettingsNavLabel" Text="舰桥配置" Margin="5,0,0,0" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
+                        <Button x:Name="CheckForUpdatesButton" Style="{StaticResource TopNavButton}" Click="CheckForUpdatesButton_Click" ToolTip="检查更新" AutomationProperties.Name="检查更新" Foreground="{StaticResource AccentBrush}" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="↻" FontSize="16" LineHeight="16" VerticalAlignment="Center" />
+                                <TextBlock x:Name="UpdateNavLabel" Text="检查更新" Margin="5,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="GitHubButton" Style="{StaticResource TopNavButton}" Click="OpenGitHubButton_Click" ToolTip="打开 GitHub 项目" AutomationProperties.Name="GitHub" Foreground="{StaticResource MutedBrush}" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="GH" FontFamily="{StaticResource DataFont}" FontSize="9" FontWeight="Bold" VerticalAlignment="Center" />
+                                <TextBlock x:Name="GitHubNavLabel" Text="GitHub" Margin="5,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
                     </StackPanel>
 
                     <StackPanel x:Name="HeaderMetrics" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">

@@ -406,6 +406,13 @@ public sealed partial class PiWebHostService : IPiWebHost, IDisposable
         if (root is not null)
         {
             var standalone = Path.Combine(root, "pi-web-0.7.16", ".next", "standalone", "server.js");
+            var pathNode = Environment.GetEnvironmentVariable("PATH")?
+                .Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries)
+                .Select(directory => Path.Combine(directory, "node.exe"))
+                .FirstOrDefault(File.Exists);
+            if (File.Exists(pathNode) && File.Exists(standalone))
+                return new RuntimeLaunch(pathNode, [standalone]);
+
             var systemNode = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
                 "nodejs",
