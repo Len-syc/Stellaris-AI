@@ -1,4 +1,5 @@
 using StellarisAIBridge.App.Services;
+using Xunit;
 
 namespace StellarisAIBridge.Tests;
 
