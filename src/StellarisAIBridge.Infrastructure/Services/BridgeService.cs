@@ -190,9 +190,9 @@ public sealed partial class BridgeService(
                 _pendingPoll = null;
             }
             finally { _stateGate.Release(); }
+            SetStatus("存档已切换；等待新存档写入完整 SAIB2 快照");
         }
         finally { _pollGate.Release(); }
-        SetStatus("存档已切换；等待新存档写入完整 SAIB2 快照");
     }
 
     public async Task CaptureCurrentSnapshotAsync(CancellationToken cancellationToken = default)
@@ -436,6 +436,10 @@ public sealed partial class BridgeService(
 
     private void SetStatus(string value)
     {
+        // All callers hold _pollGate, so status changes and their logs stay ordered.
+        if (string.Equals(_status, value, StringComparison.Ordinal))
+            return;
+
         _status = value;
         LogStatus(logger, value);
     }
