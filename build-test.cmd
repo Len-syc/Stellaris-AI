@@ -38,10 +38,11 @@ echo Test build deployed successfully.
 exit /b 0
 
 :usage
-echo Usage: build-test.cmd [-SkipTests] [-ReusePiBuild]
+echo Usage: build-test.cmd [-SkipTests] [-ReusePiBuild] [-WikiSourceRoot PATH]
 echo.
 echo   No arguments      Run tests, rebuild Pi Web and the WPF app, then update Release.
 echo   -SkipTests        Skip Pi Web and .NET tests.
+echo   -WikiSourceRoot   Use a different read-only Wiki source directory.
 echo   -ReusePiBuild     Reuse the existing Pi Web standalone build.
 echo.
 echo Close Stellaris AI Bridge before running this script.

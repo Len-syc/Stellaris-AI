@@ -91,19 +91,32 @@ Set-Location ..
 
 ## Wiki 和本地知识库
 
-完整发布流程会从本机的以下位置读取 Stellaris Wiki 数据：
+`D:\Stellari\Wiki` 是 v0.4.0 已发布的历史路径（末尾没有 s），为兼容已有安装继续保留；不会自动重命名 `D:\Stellari` 或移动其中的存档归档。
 
-```text
-D:\Stellari\Wiki
+**安装与升级**
+
+- 安装器可选择独立的 Wiki 数据目录。首次安装沿用历史默认（没有 D 盘时提供 `%LOCALAPPDATA%\StellarisAIBridge\Wiki`）；升级默认沿用上次安装选择，v0.4.0 用户默认继续使用历史目录。无人值守安装可传入 `/WIKIDIR="E:\Data\Stellaris Wiki"`。
+- 仅在目标目录不存在或为空时铺入随附数据。任何非空目录作为既有数据集原样保留，不补齐、不覆盖 JSON、XML、术语或索引；卸载亦保留 Wiki 和目录记录。升级程序不自动更新 Wiki 数据版本。若安装曾中断导致不完整目录，请先备份它，再选一个新空目录安装。
+- 不要把 Wiki 放在应用安装目录内部、包含该目录的上级路径或构建产物目录中。需要改名/搬迁时，先停止应用、备份并复制**整套** Wiki（包含 `source`、JSON、术语和 `parsed`），确认完整后在“设置 → Wiki / Knowledge 数据目录”输入新路径、重启并检查查询；旧数据可继续保留用于回退。
+
+**运行时优先级**（Wiki 与 Knowledge 各自解析）
+
+1. “设置”中的 Wiki / Knowledge 数据目录（`appsettings.json` 的 `wikiRoot`），非空时同时覆盖两种查询。
+2. 对应的既有环境变量 `STELLARIS_WIKI_PATH` 或 `STELLARIS_KNOWLEDGE_PATH`（设置为空时保留两者独立覆盖的行为）。
+3. 安装器保存的当前用户 Wiki 位置（`HKCU\Software\StellarisAIBridge` 的 `WikiRoot` 值）。
+4. 历史路径 `D:\Stellari\Wiki`。明确配置的目录不存在时不偷偷改用其他数据集。
+
+直接运行 Pi Web 时不读取 WPF 设置或安装器注册表；仍使用对应环境变量或历史默认。仅修改 Wiki 设置不会改变存档归档、快照或 Pi 会话的位置；归档仍沿用原有布局（无 D 盘时归档问题需要单独处理）。降级至 v0.4.0 前请备份 appsettings，旧程序不认识新设置或注册表选择；可用两个旧环境变量显式指定自定义路径。
+
+**构建**
+
+完整发布默认从 `D:\Stellari\Wiki` 读取数据，也可改为独立于仓库的绝对路径：
+
+```powershell
+.\build.cmd -WikiSourceRoot "E:\Data\Stellaris Wiki"
 ```
 
-Wiki 数据应包含 XML 源文件、JSON 知识文件、术语文本和 SQLite 查询索引。它不是本源码副本的一部分，公开发布时请根据数据来源和授权情况单独准备或分发。
-
-安装包默认将 Wiki 安装到：
-
-```text
-D:\Stellari\Wiki
-```
+构建源与最终安装位置是两个独立参数；构建只读取源目录并复制到发布 staging。Wiki 数据应包含 XML 源文件、JSON 知识文件、术语文本和 SQLite 查询索引。它不是本源码副本的一部分，公开发布时请根据数据来源和授权情况单独准备或分发。Wiki 爬虫已有 `--output` 参数，可指向所选目录下的 `source\stellaris-wiki.xml`。
 
 ## 数据和配置位置
 
@@ -115,7 +128,7 @@ D:\Stellari\Wiki
 
 其中包括：
 
-- `appsettings.json`：应用设置。
+- `appsettings.json`：应用设置（包括可选的 Wiki 目录）。
 - `memory.sqlite3`：本地桥接数据库。
 - `audit.jsonl`：审计记录。
 - `bridge.log`：运行日志。
