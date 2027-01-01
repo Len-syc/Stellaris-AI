@@ -25,6 +25,7 @@ public sealed partial class PiWebHostService : IPiWebHost, IDisposable
     ];
     private readonly RuntimePaths _paths;
     private readonly ILogger<PiWebHostService> _logger;
+    private readonly IBridgeSettingsStore? _settings;
     private readonly SemaphoreSlim _gate = new(1, 1);
     private readonly object _recoverySync = new();
     private readonly HttpClient _http = new() { Timeout = TimeSpan.FromSeconds(2) };
@@ -37,10 +38,11 @@ public sealed partial class PiWebHostService : IPiWebHost, IDisposable
     private volatile bool _shutdownRequested;
     private volatile bool _disposed;
 
-    public PiWebHostService(RuntimePaths paths, ILogger<PiWebHostService> logger)
+    public PiWebHostService(RuntimePaths paths, ILogger<PiWebHostService> logger, IBridgeSettingsStore? settings = null)
     {
         _paths = paths;
         _logger = logger;
+        _settings = settings;
         SessionToken = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
         Status = new PiWebHostStatus(PiWebHostState.Stopped);
     }
@@ -199,6 +201,7 @@ public sealed partial class PiWebHostService : IPiWebHost, IDisposable
         info.Environment["STELLARIS_SESSION_TOKEN"] = SessionToken;
         info.Environment["PI_CODING_AGENT_DIR"] = _paths.PiAgentPath;
         info.Environment["PI_WEB_NO_OPEN"] = "1";
+        WikiDataPaths.ConfigureEnvironment(info.Environment, _settings?.Current.WikiRoot, WikiDataPaths.ReadInstalledRoot());
 
         var process = new Process { StartInfo = info, EnableRaisingEvents = true };
         process.OutputDataReceived += (_, args) =>
