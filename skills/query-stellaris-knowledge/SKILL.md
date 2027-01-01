@@ -6,7 +6,7 @@ description: Query indexed Stellaris rules and static reference data through the
 # Query Stellaris Knowledge
 
 
-Use `stellaris_knowledge_query` as the only access path for the local knowledge base. Never read the raw JSON files under `D:\Stellari\Wiki` or the generated SQLite index directly.
+Use `stellaris_knowledge_query` as the only access path for the local knowledge base. Never read the raw JSON files under the configured Wiki / Knowledge directory (legacy default `D:\Stellari\Wiki`) or the generated SQLite index directly.
 
 ## Workflow
 
