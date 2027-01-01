@@ -2,7 +2,7 @@
 
 ## Corpus
 
-The tool indexes the latest revision of MediaWiki XML pages in `D:\Stellari\Wiki\source`. It includes namespaces `0` (正文), `10` (Template), and `828` (Module). Talk, user, category, file, history, and special pages are excluded.
+The tool indexes the latest revision of MediaWiki XML pages in the selected data root’s `source` subdirectory (legacy default `D:\Stellari\Wiki\source`). The desktop host supplies `STELLARIS_WIKI_PATH`; direct launches may override it. It includes namespaces `0` (正文), `10` (Template), and `828` (Module). Talk, user, category, file, history, and special pages are excluded.
 
 The source export and generated SQLite files are read-only inputs to the Agent. The Agent must not open them directly.
 
