@@ -22,13 +22,18 @@
                             <TextBlock Text="快照按存档独立保存在 D:\Stellari\&lt;存档名&gt;\snapshots。" Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,5,0,0" />
                         </StackPanel>
                         <Grid Grid.Column="2">
-                            <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
                             <Grid.ColumnDefinitions><ColumnDefinition Width="2*" /><ColumnDefinition Width="14" /><ColumnDefinition Width="*" /><ColumnDefinition Width="14" /><ColumnDefinition Width="*" /><ColumnDefinition Width="14" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                             <StackPanel><TextBlock Text="日志目录" Style="{StaticResource FieldLabelText}" /><TextBox Text="{Binding LogDirectory}" Style="{StaticResource FieldBox}" Margin="0,5,0,0" /></StackPanel>
                             <StackPanel Grid.Column="2"><TextBlock Text="轮询间隔（秒）" Style="{StaticResource FieldLabelText}" /><TextBox Text="{Binding PollSeconds}" Style="{StaticResource FieldBox}" Margin="0,5,0,0" /></StackPanel>
                             <StackPanel Grid.Column="4"><TextBlock Text="快照保留数（1–100）" Style="{StaticResource FieldLabelText}" /><TextBox Text="{Binding SnapshotRetentionCount}" Style="{StaticResource FieldBox}" Margin="0,5,0,0" /></StackPanel>
                             <StackPanel Grid.Column="6"><TextBlock Text="AI 热键" Style="{StaticResource FieldLabelText}" /><TextBox Text="{Binding Hotkey}" Style="{StaticResource FieldBox}" Margin="0,5,0,0" /></StackPanel>
                             <StackPanel Grid.Row="1" Grid.ColumnSpan="7" Margin="0,14,0,0" MaxWidth="220" HorizontalAlignment="Left"><TextBlock Text="存档索引保留数（1–20）" Style="{StaticResource FieldLabelText}" /><TextBox Text="{Binding SaveIndexRetentionCount}" Style="{StaticResource FieldBox}" Margin="0,5,0,0" ToolTip="每个战役保留的完整 SQLite 存档索引数量；保存设置后立即清理超额历史。" /></StackPanel>
+                            <StackPanel Grid.Row="2" Grid.ColumnSpan="7" Margin="0,14,0,0">
+                                <TextBlock Text="Wiki / Knowledge 数据目录（可选）" Style="{StaticResource FieldLabelText}" />
+                                <TextBox Text="{Binding WikiRoot}" Style="{StaticResource FieldBox}" Margin="0,5,0,0" />
+                                <TextBlock Text="留空沿用环境变量、安装时选择的路径或旧默认 D:\Stellari\Wiki。重启应用后生效；不会自动移动、删除或合并数据。" TextWrapping="Wrap" Style="{StaticResource MutedText}" Margin="0,4,0,0" />
+                            </StackPanel>
                         </Grid>
                     </Grid>
                 </Border>

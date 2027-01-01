@@ -2,7 +2,7 @@
 
 ## Source model
 
-The tool indexes every top-level `*.json` file in `D:\Stellari\Wiki` by default. `STELLARIS_KNOWLEDGE_PATH` may override that directory. Source JSON remains read-only; generated indexes live under `parsed/indexes` and refresh automatically when source size or modification time changes.
+The tool indexes every top-level `*.json` file in `D:\Stellari\Wiki` by default. The desktop host sets `STELLARIS_KNOWLEDGE_PATH` from the configured/installed Wiki location; direct launches may set it independently. Source JSON remains read-only; generated indexes live under `parsed/indexes` and refresh automatically when source size or modification time changes.
 
 - `stellaris_game_data.json`: exact extracted entities. IDs begin with `game-data/`, such as `game-data/technologies/tech_colossus`.
 - `stellaris_unified_fixed.json`: explanatory topics and nested sections. IDs begin with `unified/`, such as `unified/war/common_effects`.

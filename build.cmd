@@ -37,10 +37,11 @@ echo Build completed successfully.
 exit /b 0
 
 :usage
-echo Usage: build.cmd [-SkipTests] [-SkipInstaller] [-ReusePiBuild]
+echo Usage: build.cmd [-SkipTests] [-SkipInstaller] [-ReusePiBuild] [-WikiSourceRoot PATH]
 echo.
 echo   No arguments      Run tests, build Pi Web and the WPF app, then create the installer.
 echo   -SkipTests        Skip Pi Web and .NET tests.
 echo   -SkipInstaller    Publish to artifacts\staging without creating the installer.
+echo   -WikiSourceRoot   Use a different read-only Wiki source directory.
 echo   -ReusePiBuild     Reuse pi-web-0.7.16\.next\standalone instead of rebuilding Pi Web.
 exit /b 0
