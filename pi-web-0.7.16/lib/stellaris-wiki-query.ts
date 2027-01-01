@@ -17,7 +17,7 @@ import { DatabaseSync } from "node:sqlite";
 import { defineTool } from "@earendil-works/pi-coding-agent";
 import { Type, type Static } from "typebox";
 
-const DEFAULT_WIKI_ROOT = "D:\\Stellari\\Wiki";
+import { resolveWikiDataRoot } from "./stellaris-wiki-root";
 const DEFAULT_WIKI_BASE_URL = "https://qunxing.huijiwiki.com/wiki/";
 const SCHEMA_VERSION = 1;
 const DEFAULT_LIMIT = 10;
@@ -134,7 +134,7 @@ function writeJsonAtomically(file: string, value: unknown): void {
 }
 
 function wikiRoot(): string {
-  return path.resolve(process.env.STELLARIS_WIKI_PATH?.trim() || DEFAULT_WIKI_ROOT);
+  return resolveWikiDataRoot("wiki");
 }
 
 function wikiBaseUrl(): string {
