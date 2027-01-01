@@ -4,7 +4,8 @@ param(
     [switch]$SkipValidation,
     [switch]$SkipInstaller,
     [switch]$ReusePiBuild,
-    [switch]$DeployToRelease
+    [switch]$DeployToRelease,
+    [string]$WikiSourceRoot = 'D:\Stellari\Wiki'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -15,7 +16,6 @@ $project = Join-Path $root 'src\StellarisAIBridge.App\StellarisAIBridge.App.cspr
 $solution = Join-Path $root 'StellarisAIBridge.sln'
 $piRoot = Join-Path $root 'pi-web-0.7.16'
 $stellarisSkillsRoot = Join-Path $root 'skills'
-$wikiSourceRoot = 'D:\Stellari\Wiki'
 $installerScript = Join-Path $root 'installer\StellarisAIBridge.iss'
 $artifacts = Join-Path $root 'artifacts'
 $staging = Join-Path $artifacts 'release-staging'
@@ -29,6 +29,16 @@ $toolchains = Join-Path $artifacts 'toolchains'
 $nodeHome = Join-Path $toolchains "node-$nodeVersion-win-x64"
 $buildHome = Join-Path $artifacts 'pi-build-home'
 $installedRelease = Join-Path $root 'Release'
+
+# The data source is read-only to the builder. Keep it outside the checkout so
+# no generated directory reset/deployment can delete the selected dataset.
+$wikiSourceRoot = [IO.Path]::GetFullPath($WikiSourceRoot)
+$wikiSourcePrefix = $wikiSourceRoot.TrimEnd('\') + '\'
+$workspacePrefix = [IO.Path]::GetFullPath($root).TrimEnd('\') + '\'
+if ($wikiSourcePrefix.StartsWith($workspacePrefix, [StringComparison]::OrdinalIgnoreCase) -or
+    $workspacePrefix.StartsWith($wikiSourcePrefix, [StringComparison]::OrdinalIgnoreCase)) {
+    throw "Wiki source must not overlap the checkout: $wikiSourceRoot"
+}
 $piAgentPackageRelativePath = 'node_modules\@earendil-works\pi-coding-agent'
 $piAgentRuntimeAssets = @(
     'dist\core\export-html\template.css',
@@ -258,6 +268,10 @@ function Install-TestRelease([string]$Source) {
     foreach ($entry in Get-ChildItem -LiteralPath $sourceRoot -Force) {
         $target = Assert-WorkspacePath (Join-Path $destinationRoot $entry.Name)
         if (Test-Path -LiteralPath $target) {
+            if ($entry.Name -ieq 'Wiki') {
+                Write-Host "Preserving existing test-release Wiki directory: $target"
+                continue
+            }
             Remove-TestReleaseEntry $target
         }
         Copy-Item -LiteralPath $entry.FullName -Destination $target -Recurse -Force
@@ -720,7 +734,7 @@ else {
 }
 
 # Keep normal build outputs runnable after this release preparation. These are
-# build artifacts only; user data remains under LocalAppData and D:\Stellari.
+# build artifacts only; user data remains in LocalAppData, the archive, and the selected Wiki directory.
 foreach ($configuration in @('Debug', 'Release')) {
     $output = Join-Path $root "src\StellarisAIBridge.App\bin\$configuration\net8.0-windows\win-x64"
     if (Test-Path -LiteralPath $output) {
