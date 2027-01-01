@@ -24,7 +24,7 @@ public sealed record RuntimePaths(string Root)
 
 public sealed class BridgeOptions
 {
-    public const int CurrentSchemaVersion = 3;
+    public const int CurrentSchemaVersion = 4;
 
     public int SchemaVersion { get; set; } = CurrentSchemaVersion;
     public bool Enabled { get; set; } = true;
@@ -38,6 +38,8 @@ public sealed class BridgeOptions
     public string SaveGamesRoot { get; set; } = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
         "Paradox Interactive", "Stellaris", "save games");
+    // Empty preserves existing environment overrides and the installer's selected directory.
+    public string WikiRoot { get; set; } = "";
     public double SnapshotPollSeconds { get; set; } = 0.25;
     public int SnapshotTimeoutSeconds { get; set; } = 10;
     public int SnapshotRetentionCount { get; set; } = 10;
@@ -166,6 +168,7 @@ public sealed class BridgeSettingsStore(RuntimePaths paths) : IBridgeSettingsSto
             "technologyTreeRoot",
             "logDirectory",
             "saveGamesRoot",
+            "wikiRoot",
             "snapshotPollSeconds",
             "snapshotTimeoutSeconds",
             "snapshotRetentionCount",
@@ -191,6 +194,7 @@ public sealed class BridgeSettingsStore(RuntimePaths paths) : IBridgeSettingsSto
         options.LogDirectory = Required(options.LogDirectory, new BridgeOptions().LogDirectory, 1024);
         options.SaveGamesRoot = Required(options.SaveGamesRoot, new BridgeOptions().SaveGamesRoot, 1024);
         options.TechnologyTreeRoot = Required(options.TechnologyTreeRoot, new BridgeOptions().TechnologyTreeRoot, 2048);
+        options.WikiRoot = options.WikiRoot?.Trim() ?? "";
         options.SnapshotPollSeconds = double.IsFinite(options.SnapshotPollSeconds)
             ? Math.Clamp(options.SnapshotPollSeconds, 0.05, 60)
             : 0.25;
