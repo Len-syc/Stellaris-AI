@@ -13,7 +13,7 @@ namespace StellarisAIBridge.Tests;
 public sealed class MigrationCompatibilityTests
 {
     [Fact]
-    public async Task SchemaV1SettingsMigrateToV2WithoutLegacyAiFieldsAsync()
+    public async Task SchemaV1SettingsMigrateToCurrentWithoutLegacyAiFieldsAsync()
     {
         var root = TemporaryDirectory();
         var paths = new RuntimePaths(root);
@@ -46,6 +46,7 @@ public sealed class MigrationCompatibilityTests
         Assert.Equal(@"D:\tech", settings.TechnologyTreeRoot);
         Assert.Equal(@"D:\logs", settings.LogDirectory);
         Assert.Equal(@"D:\saves", settings.SaveGamesRoot);
+        Assert.Equal("", settings.WikiRoot);
         Assert.Equal(1.5, settings.SnapshotPollSeconds);
         Assert.Equal(33, settings.SnapshotTimeoutSeconds);
         Assert.Equal(10, settings.SnapshotRetentionCount);
@@ -59,7 +60,7 @@ public sealed class MigrationCompatibilityTests
         var expectedProperties = new HashSet<string>(StringComparer.Ordinal)
         {
             "schemaVersion", "enabled", "navigationCollapsed", "technologyTreeRoot",
-            "logDirectory", "saveGamesRoot", "snapshotPollSeconds",
+            "logDirectory", "saveGamesRoot", "wikiRoot", "snapshotPollSeconds",
             "snapshotTimeoutSeconds", "snapshotRetentionCount", "saveIndexRetentionCount", "advisorHotkey"
         };
         Assert.Equal(expectedProperties.Order(), properties.Order());
