@@ -14,7 +14,7 @@ import { DatabaseSync } from "node:sqlite";
 import { defineTool } from "@earendil-works/pi-coding-agent";
 import { Type, type Static } from "typebox";
 
-const DEFAULT_KNOWLEDGE_ROOT = "D:\\Stellari\\Wiki";
+import { resolveWikiDataRoot } from "./stellaris-wiki-root";
 const SCHEMA_VERSION = 1;
 const DEFAULT_LIMIT = 10;
 const MAX_LIMIT = 50;
@@ -86,7 +86,7 @@ function isObject(value: unknown): value is JsonObject {
 }
 
 function knowledgeRoot(): string {
-  return path.resolve(process.env.STELLARIS_KNOWLEDGE_PATH?.trim() || DEFAULT_KNOWLEDGE_ROOT);
+  return resolveWikiDataRoot("knowledge");
 }
 
 function readJson<T>(file: string): T | undefined {
